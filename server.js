@@ -5,7 +5,7 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_PIN = process.env.ADMIN_PIN || '1234';
-const DATA_FILE = path.join(__dirname, 'data', 'logs.json');
+const DATA_FILE = process.env.VERCEL ? '/tmp/logs.json' : path.join(__dirname, 'data', 'logs.json');
 
 app.set('trust proxy', true);
 app.use(express.json());
@@ -148,3 +148,4 @@ app.listen(PORT, () => {
   console.log(`Server berjalan di http://localhost:${PORT}`);
   console.log(`Dashboard admin: http://localhost:${PORT}/admin (PIN default: ${ADMIN_PIN})`);
 });
+module.exports = app;
