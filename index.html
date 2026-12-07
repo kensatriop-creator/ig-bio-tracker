@@ -135,6 +135,44 @@
     .link-btn:hover .arrow { transform: translateX(3px); color: #e2e8f0; }
 
     .footer { margin-top: 28px; font-size: 0.72rem; color: #64748b; letter-spacing: 0.04em; }
+
+    .cat-card {
+      width: 100%;
+      text-align: left;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .cat-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+    .proj-item {
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .proj-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
   </style>
 </head>
 <body>
@@ -175,29 +213,80 @@
 
   <!-- Modal Project TI -->
   <div id="projectModal" style="display:none;position:fixed;inset:0;z-index:50;background:rgba(5,8,15,0.75);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:16px;">
-    <div style="width:100%;max-width:420px;background:rgba(15,23,42,0.92);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.6);">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-        <h2 style="font-size:1.15rem;font-weight:700;">Project TI</h2>
+    <div style="width:100%;max-width:440px;max-height:85vh;overflow-y:auto;background:rgba(15,23,42,0.94);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.6);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" id="backModalBtn" style="display:none;background:rgba(255,255,255,0.08);border:none;color:#cbd5e1;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:0.82rem;font-weight:600;">← Kembali</button>
+          <h2 id="modalTitle" style="font-size:1.15rem;font-weight:700;">Project TI</h2>
+        </div>
         <button type="button" id="closeModalBtn" style="background:rgba(255,255,255,0.08);border:none;color:#cbd5e1;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:1rem;">✕</button>
       </div>
-      <div style="display:flex;flex-direction:column;gap:12px;">
-        <div style="padding:14px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);">
-          <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">Web Development</div>
-          <div style="font-size:0.82rem;color:#94a3b8;line-height:1.45;">Pembuatan website landing page, company profile, dan web app custom.</div>
-        </div>
-        <div style="padding:14px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);">
-          <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">UI/UX & Graphic Design</div>
-          <div style="font-size:0.82rem;color:#94a3b8;line-height:1.45;">Desain tampilan aplikasi, poster, feed IG, dan branding digital.</div>
-        </div>
-        <div style="padding:14px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);">
-          <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">Konsultasi & Sistem Informasi</div>
-          <div style="font-size:0.82rem;color:#94a3b8;line-height:1.45;">Solusi sistem untuk UMKM, tugas kuliah, atau kebutuhan bisnis.</div>
-        </div>
+
+      <!-- Level 1: Kategori -->
+      <div id="categoryList" style="display:flex;flex-direction:column;gap:12px;">
+        <button type="button" class="cat-card" onclick="openCategory('web')">
+          <div>
+            <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">Web Development</div>
+            <div style="font-size:0.82rem;color:#94a3b8;line-height:1.45;">Pembuatan website landing page, company profile, dan web app custom.</div>
+          </div>
+          <span style="color:#64748b;">→</span>
+        </button>
+        <button type="button" class="cat-card" onclick="openCategory('design')">
+          <div>
+            <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">UI/UX & Graphic Design</div>
+            <div style="font-size:0.82rem;color:#94a3b8;line-height:1.45;">Desain tampilan aplikasi, poster, feed IG, dan branding digital.</div>
+          </div>
+          <span style="color:#64748b;">→</span>
+        </button>
+        <button type="button" class="cat-card" onclick="openCategory('sistem')">
+          <div>
+            <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">Konsultasi & Sistem Informasi</div>
+            <div style="font-size:0.82rem;color:#94a3b8;line-height:1.45;">Solusi sistem untuk UMKM, tugas kuliah, atau kebutuhan bisnis.</div>
+          </div>
+          <span style="color:#64748b;">→</span>
+        </button>
       </div>
+
+      <!-- Level 2: Daftar Project -->
+      <div id="projectList" style="display:none;flex-direction:column;gap:12px;"></div>
     </div>
   </div>
 
   <script>
+    const PROJECTS = {
+      web: {
+        title: 'Web Development',
+        items: [
+          { name: 'Company Profile UMKM', desc: 'Website profil bisnis modern, cepat, dan rapi di HP maupun laptop.', tag: 'HTML • CSS • JS' },
+          { name: 'Landing Page Produk', desc: 'Halaman promosi produk dengan animasi halus dan tombol order langsung ke WA.', tag: 'Landing Page' },
+          { name: 'Link-in-Bio & Analytics', desc: 'Web app bio Instagram dengan dashboard pemantau pengunjung real-time.', tag: 'Node.js • Redis' }
+        ]
+      },
+      design: {
+        title: 'UI/UX & Graphic Design',
+        items: [
+          { name: 'UI Aplikasi Mobile', desc: 'Desain antarmuka aplikasi kasir dan e-commerce yang bersih dan mudah dipakai.', tag: 'Figma • UI/UX' },
+          { name: 'Feed Instagram & Poster', desc: 'Paket desain konten sosial media konsisten untuk branding bisnis.', tag: 'Graphic Design' },
+          { name: 'Logo & Brand Identity', desc: 'Pembuatan logo minimalis beserta panduan warna dan tipografi.', tag: 'Branding' }
+        ]
+      },
+      sistem: {
+        title: 'Konsultasi & Sistem Informasi',
+        items: [
+          { name: 'Sistem Kasir / POS UMKM', desc: 'Aplikasi pencatatan transaksi harian, stok barang, dan laporan sederhana.', tag: 'Web App' },
+          { name: 'Dashboard Data & Absensi', desc: 'Sistem pengelolaan data karyawan atau mahasiswa berbasis web.', tag: 'Database • Admin' },
+          { name: 'Konsultasi Project & Tugas TI', desc: 'Pendampingan perancangan sistem, ERD, dan pembuatan aplikasi.', tag: 'Konsultasi' }
+        ]
+      }
+    };
+
+    function trackClick(label) {
+      navigator.sendBeacon(
+        '/api/click',
+        new Blob([JSON.stringify({ label })], { type: 'application/json' })
+      );
+    }
+
     fetch('/api/visit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -206,18 +295,45 @@
 
     document.querySelectorAll('.link-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const label = btn.getAttribute('data-label') || 'Link';
-        navigator.sendBeacon(
-          '/api/click',
-          new Blob([JSON.stringify({ label })], { type: 'application/json' })
-        );
+        trackClick(btn.getAttribute('data-label') || 'Link');
       });
     });
 
     const projectModal = document.getElementById('projectModal');
+    const categoryList = document.getElementById('categoryList');
+    const projectList = document.getElementById('projectList');
+    const backModalBtn = document.getElementById('backModalBtn');
+    const modalTitle = document.getElementById('modalTitle');
+
+    function showCategories() {
+      modalTitle.textContent = 'Project TI';
+      backModalBtn.style.display = 'none';
+      projectList.style.display = 'none';
+      categoryList.style.display = 'flex';
+    }
+
+    window.openCategory = function(key) {
+      const cat = PROJECTS[key];
+      if (!cat) return;
+      trackClick('Project TI: ' + cat.title);
+      modalTitle.textContent = cat.title;
+      backModalBtn.style.display = 'inline-block';
+      categoryList.style.display = 'none';
+      projectList.style.display = 'flex';
+      projectList.innerHTML = cat.items.map(item => `
+        <div class="proj-item">
+          <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">${item.name}</div>
+          <div style="font-size:0.82rem;color:#94a3b8;line-height:1.45;">${item.desc}</div>
+          <span class="proj-tag">${item.tag}</span>
+        </div>
+      `).join('');
+    };
+
     document.getElementById('projectTiBtn').addEventListener('click', () => {
+      showCategories();
       projectModal.style.display = 'flex';
     });
+    backModalBtn.addEventListener('click', showCategories);
     document.getElementById('closeModalBtn').addEventListener('click', () => {
       projectModal.style.display = 'none';
     });
