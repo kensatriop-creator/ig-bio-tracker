@@ -6,7 +6,7 @@
   <title>Anak TI — Bio Links</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #07080a;
@@ -71,7 +71,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 36px 24px 28px;
+      padding: 32px 24px 28px;
       border-radius: 24px;
       background: rgba(15, 17, 21, 0.82);
       border: 1px solid var(--border);
@@ -99,7 +99,7 @@
       font-family: "JetBrains Mono", monospace;
       font-size: 0.7rem;
       color: #6ee7b7;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
       opacity: 0;
       animation: fadeUp 0.6s var(--spring) 0.1s forwards;
     }
@@ -116,41 +116,61 @@
       50% { transform: scale(1.35); opacity: 0.55; }
     }
 
-    .avatar-wrap {
-      position: relative;
-      width: 92px;
-      height: 92px;
-      margin-bottom: 16px;
+    /* Animated Dragon Logo */
+    .dragon-logo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 8px;
       opacity: 0;
       animation: fadeUp 0.6s var(--spring) 0.16s forwards;
     }
-    .avatar-ring {
-      position: absolute;
-      inset: -3px;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, #10b981, #38bdf8, #818cf8, #10b981);
-      padding: 2.5px;
-      animation: spinSlow 7s linear infinite;
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
+    .dragon-logo {
+      overflow: visible;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.6));
+      animation: logoFloat 4.5s ease-in-out infinite;
     }
-    @keyframes spinSlow { to { transform: rotate(360deg); } }
-
-    .avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #181b22, #0c0e12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.05);
-      transition: transform 0.35s var(--spring);
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
     }
-    .avatar-wrap:hover .avatar-inner {
-      transform: scale(0.95);
+    .aura-pulse {
+      transform-origin: 130px 118px;
+      animation: auraBeat 3s ease-in-out infinite;
+    }
+    @keyframes auraBeat {
+      0%, 100% { transform: scale(1); opacity: 0.2; }
+      50% { transform: scale(1.08); opacity: 0.36; }
+    }
+    .dragon-eye {
+      animation: eyeGlow 2.4s ease-in-out infinite;
+    }
+    @keyframes eyeGlow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .whisker-left {
+      transform-origin: -16px 2px;
+      animation: whiskerSwayL 3.2s ease-in-out infinite;
+    }
+    .whisker-right {
+      transform-origin: 16px 2px;
+      animation: whiskerSwayR 3.2s ease-in-out infinite;
+    }
+    @keyframes whiskerSwayL {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-6deg); }
+    }
+    @keyframes whiskerSwayR {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(6deg); }
+    }
+    .cloud-float {
+      animation: cloudDrift 4s ease-in-out infinite alternate;
+    }
+    @keyframes cloudDrift {
+      from { transform: translateX(-3px); }
+      to { transform: translateX(4px); }
     }
 
     h1 {
@@ -167,7 +187,7 @@
       font-size: 0.875rem;
       color: var(--muted);
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       line-height: 1.55;
       max-width: 300px;
       opacity: 0;
@@ -460,20 +480,90 @@
       <span>Open for Projects</span>
     </div>
 
-    <div class="avatar-wrap">
-      <div class="avatar-ring"></div>
-      <div class="avatar-inner">
-        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="url(#tiGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Logo Anak TI">
-          <defs>
-            <linearGradient id="tiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#34d399"/>
-              <stop offset="100%" stop-color="#38bdf8"/>
-            </linearGradient>
-          </defs>
-          <polyline points="4 17 10 11 4 5"/>
-          <line x1="12" y1="19" x2="20" y2="19"/>
-        </svg>
-      </div>
+    <!-- Logo Animasi Naga Hijau Anak TI -->
+    <div class="dragon-logo-wrap">
+      <svg class="dragon-logo" viewBox="0 0 260 240" width="165" height="152" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Anak TI">
+        <defs>
+          <radialGradient id="jadeBg" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#5eead4" />
+            <stop offset="55%" stop-color="#0d9488" />
+            <stop offset="100%" stop-color="#064e3b" />
+          </radialGradient>
+
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a" />
+            <stop offset="45%" stop-color="#f59e0b" />
+            <stop offset="100%" stop-color="#b45309" />
+          </linearGradient>
+
+          <linearGradient id="dragonGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4ade80" />
+            <stop offset="55%" stop-color="#16a34a" />
+            <stop offset="100%" stop-color="#14532d" />
+          </linearGradient>
+
+          <linearGradient id="textGreenGold" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#86efac" />
+            <stop offset="45%" stop-color="#22c55e" />
+            <stop offset="80%" stop-color="#eab308" />
+            <stop offset="100%" stop-color="#ca8a04" />
+          </linearGradient>
+
+          <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <circle cx="130" cy="118" r="76" fill="url(#jadeBg)" opacity="0.22" class="aura-pulse" />
+
+        <g class="dragon-body">
+          <path d="M58 145 C36 105, 52 52, 95 36 C135 22, 185 38, 202 78 C215 110, 198 145, 175 158"
+                fill="none" stroke="#14532d" stroke-width="24" stroke-linecap="round" />
+          <path d="M58 145 C36 105, 52 52, 95 36 C135 22, 185 38, 202 78 C215 110, 198 145, 175 158"
+                fill="none" stroke="url(#dragonGreen)" stroke-width="18" stroke-linecap="round" />
+          <path d="M122 190 Q130 212 146 225" fill="none" stroke="url(#dragonGreen)" stroke-width="8" stroke-linecap="round" />
+          <path d="M142 222 L154 230 L145 233 Z" fill="#16a34a" />
+        </g>
+
+        <g>
+          <ellipse cx="130" cy="118" rx="58" ry="68" fill="url(#jadeBg)" stroke="url(#goldGrad)" stroke-width="4.5" />
+          <ellipse cx="130" cy="118" rx="51" ry="61" fill="none" stroke="#fef08a" stroke-width="1" opacity="0.55" />
+        </g>
+
+        <path class="cloud-float" d="M172 72 Q182 65 192 72 Q200 72 198 78 Q182 82 170 76 Z" fill="#67e8f9" opacity="0.75" />
+
+        <g class="dragon-head" transform="translate(130, 62)">
+          <path d="M-12 -18 L-24 -36 M-18 -27 L-25 -24" stroke="#a16207" stroke-width="4" stroke-linecap="round" />
+          <path d="M12 -18 L24 -36 M18 -27 L25 -24" stroke="#a16207" stroke-width="4" stroke-linecap="round" />
+
+          <path d="M-22 -8 C-24 -22, 24 -22, 22 -8 C24 8, 14 22, 0 24 C-14 22, -24 8, -22 -8 Z"
+                fill="url(#dragonGreen)" stroke="#052e16" stroke-width="2" />
+
+          <ellipse cx="-9" cy="-4" rx="4.5" ry="2.8" fill="#ef4444" filter="url(#glow)" class="dragon-eye" />
+          <ellipse cx="9" cy="-4" rx="4.5" ry="2.8" fill="#ef4444" filter="url(#glow)" class="dragon-eye" />
+          <circle cx="-9" cy="-4" r="1.2" fill="#fef08a" />
+          <circle cx="9" cy="-4" r="1.2" fill="#fef08a" />
+
+          <path d="M-10 8 Q0 18 10 8 Q0 12 -10 8 Z" fill="#7f1d1d" />
+          <path d="M-7 8 L-5 13 L-3 8 M3 8 L5 13 L7 8" fill="#ffffff" />
+
+          <path class="whisker-left" d="M-16 2 C-38 -10, -56 -28, -42 -42" fill="none" stroke="#86efac" stroke-width="2.2" stroke-linecap="round" />
+          <path class="whisker-right" d="M16 2 C38 -10, 56 -28, 42 -42" fill="none" stroke="#86efac" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+
+        <g class="title-group" transform="translate(130, 174)">
+          <text x="0" y="3" text-anchor="middle" font-family="'Space Grotesk', Impact, sans-serif" font-weight="900" font-size="38" letter-spacing="1.5"
+                fill="#451a03" stroke="#451a03" stroke-width="8" stroke-linejoin="round">ANAK TI</text>
+          <text x="0" y="0" text-anchor="middle" font-family="'Space Grotesk', Impact, sans-serif" font-weight="900" font-size="38" letter-spacing="1.5"
+                fill="url(#textGreenGold)" stroke="url(#goldGrad)" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ANAK TI</text>
+          <rect x="-34" y="10" width="68" height="16" rx="4" fill="#fef08a" stroke="#78350f" stroke-width="1.5" />
+          <text x="0" y="21" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="9" fill="#451a03">IT STUDIO</text>
+        </g>
+      </svg>
     </div>
 
     <h1>Anak TI</h1>
