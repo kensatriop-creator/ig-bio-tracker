@@ -158,20 +158,41 @@
       transform: translateY(-1px);
     }
     .proj-item {
-      padding: 14px;
-      border-radius: 12px;
+      padding: 16px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.09);
     }
-    .proj-tag {
-      display: inline-block;
-      margin-top: 8px;
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(99, 102, 241, 0.2);
-      color: #a5b4fc;
-      border: 1px solid rgba(99, 102, 241, 0.35);
+    .proj-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .proj-price {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #34d399;
+    }
+    .wa-order-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .wa-order-btn:hover {
+      background: rgba(16, 185, 129, 0.3);
+      transform: translateY(-1px);
     }
   </style>
 </head>
@@ -198,7 +219,7 @@
         <span>YouTube</span>
         <span class="arrow">→</span>
       </a>
-      <a class="link-btn" href="https://wa.me/6281234567890" target="_blank" rel="noopener" data-label="WhatsApp">
+      <a class="link-btn" href="https://wa.me/6282395573224" target="_blank" rel="noopener" data-label="WhatsApp">
         <span>Chat WhatsApp</span>
         <span class="arrow">→</span>
       </a>
@@ -227,7 +248,7 @@
         <button type="button" class="cat-card" onclick="openCategory('web')">
           <div>
             <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">Web Development</div>
-            <div style="font-size:0.82rem;color:#94a3b8;line-height:1.45;">Pembuatan website landing page, toko online, dan web app custom.</div>
+            <div style="font-size:0.82rem;color:#94a3b8;line-height:1.45;">Katalog website toko online, company profile, dan landing page.</div>
           </div>
           <span style="color:#64748b;">→</span>
         </button>
@@ -240,43 +261,45 @@
         </button>
         <button type="button" class="cat-card" onclick="openCategory('sistem')">
           <div>
-            <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">Konsultasi & Sistem Informasi</div>
-            <div style="font-size:0.82rem;color:#94a3b8;line-height:1.45;">Solusi sistem untuk UMKM, tugas kuliah, atau kebutuhan bisnis.</div>
+            <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">Joki Coding & Sistem Informasi</div>
+            <div style="font-size:0.82rem;color:#94a3b8;line-height:1.45;">Aplikasi kasir, tugas kuliah TI, database, dan sistem custom.</div>
           </div>
           <span style="color:#64748b;">→</span>
         </button>
       </div>
 
-      <!-- Level 2: Daftar Project -->
+      <!-- Level 2: Katalog Karya -->
       <div id="projectList" style="display:none;flex-direction:column;gap:12px;"></div>
     </div>
   </div>
 
   <script>
+    const WA_NUMBER = '6282395573224';
+
     const PROJECTS = {
       web: {
         title: 'Web Development',
         items: [
-          { name: 'Website Toko Online / Jualan', desc: 'Katalog produk lengkap dengan keranjang belanja dan order langsung ke WhatsApp.', tag: 'E-Commerce • WA Order' },
-          { name: 'Company Profile UMKM', desc: 'Website profil bisnis modern, cepat, dan rapi di HP maupun laptop.', tag: 'HTML • CSS • JS' },
-          { name: 'Landing Page Produk', desc: 'Halaman promosi produk dengan animasi halus dan tombol order langsung ke WA.', tag: 'Landing Page' },
-          { name: 'Link-in-Bio & Analytics', desc: 'Web app bio Instagram dengan dashboard pemantau pengunjung real-time.', tag: 'Node.js • Redis' }
+          { name: 'Website Toko Online / Jualan', desc: 'Katalog produk lengkap dengan keranjang belanja dan order langsung ke WhatsApp.', price: 'Mulai Rp 250rb' },
+          { name: 'Company Profile UMKM', desc: 'Website profil bisnis modern, cepat, dan rapi di HP maupun laptop.', price: 'Mulai Rp 200rb' },
+          { name: 'Landing Page Produk', desc: 'Halaman promosi produk dengan animasi halus dan tombol order langsung ke WA.', price: 'Mulai Rp 150rb' },
+          { name: 'Link-in-Bio & Analytics', desc: 'Web app bio Instagram dengan dashboard pemantau pengunjung real-time.', price: 'Mulai Rp 100rb' }
         ]
       },
       design: {
         title: 'UI/UX & Graphic Design',
         items: [
-          { name: 'UI Aplikasi Mobile', desc: 'Desain antarmuka aplikasi kasir dan e-commerce yang bersih dan mudah dipakai.', tag: 'Figma • UI/UX' },
-          { name: 'Feed Instagram & Poster', desc: 'Paket desain konten sosial media konsisten untuk branding bisnis.', tag: 'Graphic Design' },
-          { name: 'Logo & Brand Identity', desc: 'Pembuatan logo minimalis beserta panduan warna dan tipografi.', tag: 'Branding' }
+          { name: 'UI Aplikasi Mobile', desc: 'Desain antarmuka aplikasi kasir dan e-commerce yang bersih dan mudah dipakai.', price: 'Mulai Rp 150rb' },
+          { name: 'Feed Instagram & Poster', desc: 'Paket desain konten sosial media konsisten untuk branding bisnis.', price: 'Mulai Rp 50rb' },
+          { name: 'Logo & Brand Identity', desc: 'Pembuatan logo minimalis beserta panduan warna dan tipografi.', price: 'Mulai Rp 100rb' }
         ]
       },
       sistem: {
-        title: 'Konsultasi & Sistem Informasi',
+        title: 'Joki Coding & Sistem Informasi',
         items: [
-          { name: 'Sistem Kasir / POS UMKM', desc: 'Aplikasi pencatatan transaksi harian, stok barang, dan laporan sederhana.', tag: 'Web App' },
-          { name: 'Dashboard Data & Absensi', desc: 'Sistem pengelolaan data karyawan atau mahasiswa berbasis web.', tag: 'Database • Admin' },
-          { name: 'Konsultasi Project & Tugas TI', desc: 'Pendampingan perancangan sistem, ERD, dan pembuatan aplikasi.', tag: 'Konsultasi' }
+          { name: 'Joki Tugas Coding & Web', desc: 'Bantuan pengerjaan tugas kuliah HTML/CSS/JS, PHP, Python, atau Node.js.', price: 'Harga Mahasiswa' },
+          { name: 'Sistem Kasir / POS UMKM', desc: 'Aplikasi pencatatan transaksi harian, stok barang, dan laporan sederhana.', price: 'Mulai Rp 300rb' },
+          { name: 'Dashboard Data & Database', desc: 'Sistem pengelolaan data karyawan, absensi, atau inventory berbasis web.', price: 'Mulai Rp 250rb' }
         ]
       }
     };
@@ -321,13 +344,22 @@
       backModalBtn.style.display = 'inline-block';
       categoryList.style.display = 'none';
       projectList.style.display = 'flex';
-      projectList.innerHTML = cat.items.map(item => `
-        <div class="proj-item">
-          <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">${item.name}</div>
-          <div style="font-size:0.82rem;color:#94a3b8;line-height:1.45;">${item.desc}</div>
-          <span class="proj-tag">${item.tag}</span>
-        </div>
-      `).join('');
+      projectList.innerHTML = cat.items.map(item => {
+        const waText = encodeURIComponent(`Halo, saya tertarik dengan karya/jasa "${item.name}". Boleh info detailnya?`);
+        const waUrl = `https://wa.me/${WA_NUMBER}?text=${waText}`;
+        return `
+          <div class="proj-item">
+            <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">${item.name}</div>
+            <div style="font-size:0.82rem;color:#94a3b8;line-height:1.45;">${item.desc}</div>
+            <div class="proj-meta">
+              <span class="proj-price">${item.price}</span>
+              <a class="wa-order-btn" href="${waUrl}" target="_blank" rel="noopener" onclick="trackClick('Order WA: ${item.name}')">
+                Pesan via WA →
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
     };
 
     document.getElementById('projectTiBtn').addEventListener('click', () => {
