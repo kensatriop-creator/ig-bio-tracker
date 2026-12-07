@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Bio Link Tracker</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    h1 { font-size: 1.4rem; }
+    .controls { display: flex; gap: 8px; }
+    button {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .btn-primary { background: #6366f1; color: #fff; }
+    .btn-danger { background: #ef4444; color: #fff; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card-label { font-size: 0.8rem; color: #94a3b8; margin-bottom: 4px; }
+    .card-value { font-size: 1.5rem; font-weight: 700; }
+    .login-box {
+      max-width: 340px;
+      margin: 80px auto;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+    }
+    .login-box input {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 14px 0;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      font-size: 1rem;
+      text-align: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #334155;
+      font-size: 0.85rem;
+    }
+    th { background: #0f172a; color: #94a3b8; font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-ig { background: #be185d; color: #fff; }
+    .badge-view { background: #1d4ed8; color: #fff; }
+    .badge-click { background: #047857; color: #fff; }
+    .error { color: #f87171; font-size: 0.85rem; margin-top: 8px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div id="loginView" class="login-box">
+    <h2>Dashboard Admin</h2>
+    <p style="color:#94a3b8;font-size:0.85rem;margin-top:6px;">Masukkan PIN untuk melihat log pengunjung</p>
+    <input type="password" id="pinInput" placeholder="Masukkan PIN (default: 1234)" />
+    <button class="btn-primary" style="width:100%;" onclick="login()">Masuk</button>
+    <div id="loginError" class="error"></div>
+  </div>
+
+  <div id="dashboardView" class="wrap hidden">
+    <div class="header">
+      <h1>Log Pengunjung Bio IG</h1>
+      <div class="controls">
+        <button class="btn-primary" onclick="loadLogs()">Refresh</button>
+        <button class="btn-danger" onclick="clearLogs()">Hapus Semua Log</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="card">
+        <div class="card-label">Total Buka Link</div>
+        <div class="card-value" id="totalViews">0</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Total Klik Tombol</div>
+        <div class="card-value" id="totalClicks">0</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Dari Aplikasi IG</div>
+        <div class="card-value" id="totalIg">0</div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Waktu</th>
+          <th>Aktivitas</th>
+          <th>Sumber</th>
+          <th>Perangkat & OS</th>
+          <th>IP</th>
+        </tr>
+      </thead>
+      <tbody id="logsBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    let currentPin = sessionStorage.getItem('adminPin') || '';
+    if (currentPin) {
+      loadLogs();
+    }
+
+    async function login() {
+      currentPin = document.getElementById('pinInput').value.trim();
+      const ok = await loadLogs();
+      if (ok) {
+        sessionStorage.setItem('adminPin', currentPin);
+      } else {
+        document.getElementById('loginError').textContent = 'PIN salah!';
+      }
+    }
+
+    async function loadLogs() {
+      try {
+        const res = await fetch('/api/logs', {
+          headers: { 'x-admin-pin': currentPin }
+        });
+        if (!res.ok) return false;
+        const data = await res.json();
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('dashboardView').classList.remove('hidden');
+        renderLogs(data.logs || []);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function renderLogs(logs) {
+      const views = logs.filter(l => l.type === 'page_view').length;
+      const clicks = logs.filter(l => l.type === 'link_click').length;
+      const fromIg = logs.filter(l => l.isInstagram).length;
+
+      document.getElementById('totalViews').textContent = views;
+      document.getElementById('totalClicks').textContent = clicks;
+      document.getElementById('totalIg').textContent = fromIg;
+
+      const tbody = document.getElementById('logsBody');
+      if (logs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#94a3b8;">Belum ada pengunjung.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = logs.map(l => {
+        const time = new Date(l.timestamp).toLocaleString('id-ID');
+        const typeBadge = l.type === 'page_view'
+          ? '<span class="badge badge-view">Buka Bio</span>'
+          : `<span class="badge badge-click">Klik: ${escapeHtml(l.label)}</span>`;
+        const igBadge = l.isInstagram
+          ? '<span class="badge badge-ig">IG App</span>'
+          : escapeHtml(l.browser);
+        return `
+          <tr>
+            <td>${time}</td>
+            <td>${typeBadge}</td>
+            <td>${igBadge}</td>
+            <td>${escapeHtml(l.deviceType)} • ${escapeHtml(l.os)}</td>
+            <td>${escapeHtml(l.ip)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function clearLogs() {
+      if (!confirm('Yakin ingin menghapus semua log?')) return;
+      await fetch('/api/logs', {
+        method: 'DELETE',
+        headers: { 'x-admin-pin': currentPin }
+      });
+      loadLogs();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio Links</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 48px 16px;
+    }
+    .container {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      padding: 3px;
+      margin-bottom: 16px;
+    }
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff;
+    }
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .bio {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      text-align: center;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .link-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-2px);
+    }
+    .footer {
+      margin-top: 40px;
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="avatar">
+      <div class="avatar-inner">IG</div>
+    </div>
+    <h1>KenGanteng</h1>
+    <p class="bio">Selamat datang! Cek beberapa link pentingku di bawah ini.</p>
+
+    <div class="links">
+      <a class="link-btn" href="https://tiktok.com" target="_blank" rel="noopener" data-label="TikTok">
+        TikTok
+      </a>
+      <a class="link-btn" href="https://youtube.com" target="_blank" rel="noopener" data-label="YouTube">
+        YouTube
+      </a>
+      <a class="link-btn" href="https://wa.me/6281234567890" target="_blank" rel="noopener" data-label="WhatsApp">
+        Chat WhatsApp
+      </a>
+      <a class="link-btn" href="https://open.spotify.com" target="_blank" rel="noopener" data-label="Spotify Playlist">
+        Playlist Spotify
+      </a>
+    </div>
+
+    <div class="footer">Link Bio</div>
+  </div>
+
+  <script>
+    // Record page visit automatically
+    fetch('/api/visit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ referrer: document.referrer || 'Direct' })
+    }).catch(() => {});
+
+    // Record link clicks
+    document.querySelectorAll('.link-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const label = btn.getAttribute('data-label') || 'Link';
+        navigator.sendBeacon(
+          '/api/click',
+          new Blob([JSON.stringify({ label })], { type: 'application/json' })
+        );
+      });
+    });
+  </script>
+</body>
+</html>
