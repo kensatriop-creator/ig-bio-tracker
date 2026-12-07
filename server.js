@@ -7,6 +7,10 @@ const PORT = process.env.PORT || 3000;
 const ADMIN_PIN = process.env.ADMIN_PIN || '1234';
 const DATA_FILE = process.env.VERCEL ? '/tmp/logs.json' : path.join(__dirname, 'data', 'logs.json');
 
+const REDIS_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const REDIS_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const REDIS_KEY = 'ig_bio_logs';
+
 app.set('trust proxy', true);
 app.use(express.json());
 app.use(express.static(__dirname));
@@ -21,23 +25,57 @@ function ensureDataFile() {
   }
 }
 
-function readLogs() {
+async function redisCmd(command, ...args) {
+  const res = await fetch(`${REDIS_URL}`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${REDIS_TOKEN}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify([command, ...args])
+  });
+  const data = await res.json();
+  return data.result;
+}
+
+async function readLogs() {
+  if (REDIS_URL && REDIS_TOKEN) {
+    try {
+      const items = await redisCmd('LRANGE', REDIS_KEY, 0, 499);
+      return (items || []).map(item => JSON.parse(item));
+    } catch {
+      return [];
+    }
+  }
   ensureDataFile();
   try {
-    const raw = fs.readFileSync(DATA_FILE, 'utf8');
-    return JSON.parse(raw);
+    return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
   } catch {
     return [];
   }
 }
 
-function appendLog(entry) {
-  const logs = readLogs();
-  logs.unshift(entry);
-  if (logs.length > 500) {
-    logs.length = 500;
+async function appendLog(entry) {
+  if (REDIS_URL && REDIS_TOKEN) {
+    try {
+      await redisCmd('LPUSH', REDIS_KEY, JSON.stringify(entry));
+      await redisCmd('LTRIM', REDIS_KEY, 0, 499);
+      return;
+    } catch {}
   }
+  const logs = await readLogs();
+  logs.unshift(entry);
+  if (logs.length > 500) logs.length = 500;
   fs.writeFileSync(DATA_FILE, JSON.stringify(logs, null, 2));
+}
+
+async function clearAllLogs() {
+  if (REDIS_URL && REDIS_TOKEN) {
+    await redisCmd('DEL', REDIS_KEY);
+    return;
+  }
+  ensureDataFile();
+  fs.writeFileSync(DATA_FILE, JSON.stringify([], null, 2));
 }
 
 function parseUserAgent(ua = '', headers = {}) {
@@ -81,23 +119,19 @@ function parseUserAgent(ua = '', headers = {}) {
 
 function getClientIp(req) {
   const forwarded = req.headers['x-forwarded-for'];
-  if (forwarded) {
-    return forwarded.split(',')[0].trim();
-  }
+  if (forwarded) return forwarded.split(',')[0].trim();
   return req.ip || req.socket?.remoteAddress || 'unknown';
 }
 
-app.post('/api/visit', (req, res) => {
+app.post('/api/visit', async (req, res) => {
   const ua = req.headers['user-agent'] || '';
   const parsed = parseUserAgent(ua, req.headers);
-  const ip = getClientIp(req);
-
   const entry = {
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
     type: 'page_view',
     label: 'Buka Link Bio',
     timestamp: new Date().toISOString(),
-    ip,
+    ip: getClientIp(req),
     os: parsed.os,
     browser: parsed.browser,
     deviceType: parsed.deviceType,
@@ -105,22 +139,19 @@ app.post('/api/visit', (req, res) => {
     isInstagram: parsed.isInstagram,
     referrer: req.body?.referrer || req.headers.referer || 'Direct'
   };
-
-  appendLog(entry);
+  await appendLog(entry);
   res.json({ ok: true });
 });
 
-app.post('/api/click', (req, res) => {
+app.post('/api/click', async (req, res) => {
   const ua = req.headers['user-agent'] || '';
   const parsed = parseUserAgent(ua, req.headers);
-  const ip = getClientIp(req);
-
   const entry = {
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
     type: 'link_click',
     label: req.body?.label || 'Link',
     timestamp: new Date().toISOString(),
-    ip,
+    ip: getClientIp(req),
     os: parsed.os,
     browser: parsed.browser,
     deviceType: parsed.deviceType,
@@ -128,27 +159,21 @@ app.post('/api/click', (req, res) => {
     isInstagram: parsed.isInstagram,
     referrer: req.headers.referer || 'Bio Page'
   };
-
-  appendLog(entry);
+  await appendLog(entry);
   res.json({ ok: true });
 });
 
-app.get('/api/logs', (req, res) => {
+app.get('/api/logs', async (req, res) => {
   const pin = req.headers['x-admin-pin'] || req.query.pin;
-  if (pin !== ADMIN_PIN) {
-    return res.status(401).json({ error: 'PIN salah' });
-  }
-  const logs = readLogs();
+  if (pin !== ADMIN_PIN) return res.status(401).json({ error: 'PIN salah' });
+  const logs = await readLogs();
   res.json({ logs });
 });
 
-app.delete('/api/logs', (req, res) => {
+app.delete('/api/logs', async (req, res) => {
   const pin = req.headers['x-admin-pin'] || req.query.pin;
-  if (pin !== ADMIN_PIN) {
-    return res.status(401).json({ error: 'PIN salah' });
-  }
-  ensureDataFile();
-  fs.writeFileSync(DATA_FILE, JSON.stringify([], null, 2));
+  if (pin !== ADMIN_PIN) return res.status(401).json({ error: 'PIN salah' });
+  await clearAllLogs();
   res.json({ ok: true });
 });
 
