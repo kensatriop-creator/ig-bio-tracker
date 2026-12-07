@@ -9,7 +9,7 @@ const DATA_FILE = path.join(__dirname, 'data', 'logs.json');
 
 app.set('trust proxy', true);
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname)));
 
 // Ensure data directory and logs.json exist
 function ensureDataFile() {
@@ -140,7 +140,7 @@ app.delete('/api/logs', (req, res) => {
 
 // Serve admin page
 app.get('/admin', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+  res.sendFile(path.join(__dirname, 'admin.html'));
 });
 
 ensureDataFile();
