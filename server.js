@@ -5,13 +5,12 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_PIN = process.env.ADMIN_PIN || '1234';
-const DATA_FILE = path.join(__dirname, 'data', 'logs.json');
+const DATA_FILE = process.env.VERCEL ? '/tmp/logs.json' : path.join(__dirname, 'data', 'logs.json');
 
 app.set('trust proxy', true);
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(__dirname));
 
-// Ensure data directory and logs.json exist
 function ensureDataFile() {
   const dir = path.dirname(DATA_FILE);
   if (!fs.existsSync(dir)) {
@@ -34,8 +33,7 @@ function readLogs() {
 
 function appendLog(entry) {
   const logs = readLogs();
-  logs.unshift(entry); // newest first
-  // Keep up to 500 most recent entries
+  logs.unshift(entry);
   if (logs.length > 500) {
     logs.length = 500;
   }
@@ -60,7 +58,6 @@ function parseUserAgent(ua = '', headers = {}) {
 
   const deviceType = /Mobile|Android|iPhone|iPad/i.test(ua) ? 'Mobile' : 'Desktop';
 
-  // Extract device model (mainly for Android)
   let deviceModel = '';
   const chModel = (headers['sec-ch-ua-model'] || '').replace(/^"|"$/g, '').trim();
   if (chModel && chModel !== 'K') {
@@ -90,7 +87,6 @@ function getClientIp(req) {
   return req.ip || req.socket?.remoteAddress || 'unknown';
 }
 
-// Log visit when someone opens the bio link
 app.post('/api/visit', (req, res) => {
   const ua = req.headers['user-agent'] || '';
   const parsed = parseUserAgent(ua, req.headers);
@@ -114,7 +110,6 @@ app.post('/api/visit', (req, res) => {
   res.json({ ok: true });
 });
 
-// Log link click from the bio page
 app.post('/api/click', (req, res) => {
   const ua = req.headers['user-agent'] || '';
   const parsed = parseUserAgent(ua, req.headers);
@@ -138,7 +133,6 @@ app.post('/api/click', (req, res) => {
   res.json({ ok: true });
 });
 
-// Admin API: get logs (protected by PIN)
 app.get('/api/logs', (req, res) => {
   const pin = req.headers['x-admin-pin'] || req.query.pin;
   if (pin !== ADMIN_PIN) {
@@ -148,7 +142,6 @@ app.get('/api/logs', (req, res) => {
   res.json({ logs });
 });
 
-// Admin API: clear logs
 app.delete('/api/logs', (req, res) => {
   const pin = req.headers['x-admin-pin'] || req.query.pin;
   if (pin !== ADMIN_PIN) {
@@ -159,13 +152,17 @@ app.delete('/api/logs', (req, res) => {
   res.json({ ok: true });
 });
 
-// Serve admin page
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
 app.get('/admin', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+  res.sendFile(path.join(__dirname, 'admin.html'));
 });
 
 ensureDataFile();
 app.listen(PORT, () => {
   console.log(`Server berjalan di http://localhost:${PORT}`);
-  console.log(`Dashboard admin: http://localhost:${PORT}/admin (PIN default: ${ADMIN_PIN})`);
 });
+
+module.exports = app;
