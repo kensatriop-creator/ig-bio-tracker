@@ -201,12 +201,15 @@
         const igBadge = l.isInstagram
           ? '<span class="badge badge-ig">IG App</span>'
           : escapeHtml(l.browser);
+        const deviceInfo = l.deviceModel
+          ? `${escapeHtml(l.deviceType)} • ${escapeHtml(l.os)} (${escapeHtml(l.deviceModel)})`
+          : `${escapeHtml(l.deviceType)} • ${escapeHtml(l.os)}`;
         return `
           <tr>
             <td>${time}</td>
             <td>${typeBadge}</td>
             <td>${igBadge}</td>
-            <td>${escapeHtml(l.deviceType)} • ${escapeHtml(l.os)}</td>
+            <td>${deviceInfo}</td>
             <td>${escapeHtml(l.ip)}</td>
           </tr>
         `;
