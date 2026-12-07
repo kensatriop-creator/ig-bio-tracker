@@ -1,0 +1,12 @@
+{
+  "name": "ig-bio-tracker",
+  "version": "1.0.0",
+  "description": "Custom Link-in-Bio page with visitor analytics dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
