@@ -5,11 +5,11 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_PIN = process.env.ADMIN_PIN || '1234';
-const DATA_FILE = process.env.VERCEL ? '/tmp/logs.json' : path.join(__dirname, 'data', 'logs.json');
+const DATA_FILE = path.join(__dirname, 'data', 'logs.json');
 
 app.set('trust proxy', true);
 app.use(express.json());
-app.use(express.static(path.join(__dirname)));
+app.use(express.static(path.join(__dirname, 'public')));
 
 // Ensure data directory and logs.json exist
 function ensureDataFile() {
@@ -42,7 +42,7 @@ function appendLog(entry) {
   fs.writeFileSync(DATA_FILE, JSON.stringify(logs, null, 2));
 }
 
-function parseUserAgent(ua = '') {
+function parseUserAgent(ua = '', headers = {}) {
   const isInstagram = /Instagram/i.test(ua);
   let os = 'Unknown OS';
   if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
@@ -60,7 +60,26 @@ function parseUserAgent(ua = '') {
 
   const deviceType = /Mobile|Android|iPhone|iPad/i.test(ua) ? 'Mobile' : 'Desktop';
 
-  return { isInstagram, os, browser, deviceType };
+  // Extract device model (mainly for Android)
+  let deviceModel = '';
+  const chModel = (headers['sec-ch-ua-model'] || '').replace(/^"|"$/g, '').trim();
+  if (chModel && chModel !== 'K') {
+    deviceModel = chModel;
+  } else if (os === 'Android') {
+    const match = ua.match(/Android\s+[\d.]+;\s*([^;)]+)/i);
+    if (match && match[1]) {
+      const candidate = match[1].trim();
+      if (candidate !== 'K' && candidate !== 'wv') {
+        deviceModel = candidate;
+      }
+    }
+  } else if (/iPhone/i.test(ua)) {
+    deviceModel = 'iPhone';
+  } else if (/iPad/i.test(ua)) {
+    deviceModel = 'iPad';
+  }
+
+  return { isInstagram, os, browser, deviceType, deviceModel };
 }
 
 function getClientIp(req) {
@@ -74,7 +93,7 @@ function getClientIp(req) {
 // Log visit when someone opens the bio link
 app.post('/api/visit', (req, res) => {
   const ua = req.headers['user-agent'] || '';
-  const parsed = parseUserAgent(ua);
+  const parsed = parseUserAgent(ua, req.headers);
   const ip = getClientIp(req);
 
   const entry = {
@@ -86,6 +105,7 @@ app.post('/api/visit', (req, res) => {
     os: parsed.os,
     browser: parsed.browser,
     deviceType: parsed.deviceType,
+    deviceModel: parsed.deviceModel,
     isInstagram: parsed.isInstagram,
     referrer: req.body?.referrer || req.headers.referer || 'Direct'
   };
@@ -97,7 +117,7 @@ app.post('/api/visit', (req, res) => {
 // Log link click from the bio page
 app.post('/api/click', (req, res) => {
   const ua = req.headers['user-agent'] || '';
-  const parsed = parseUserAgent(ua);
+  const parsed = parseUserAgent(ua, req.headers);
   const ip = getClientIp(req);
 
   const entry = {
@@ -109,6 +129,7 @@ app.post('/api/click', (req, res) => {
     os: parsed.os,
     browser: parsed.browser,
     deviceType: parsed.deviceType,
+    deviceModel: parsed.deviceModel,
     isInstagram: parsed.isInstagram,
     referrer: req.headers.referer || 'Bio Page'
   };
@@ -138,13 +159,9 @@ app.delete('/api/logs', (req, res) => {
   res.json({ ok: true });
 });
 
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
-});
-
 // Serve admin page
 app.get('/admin', (req, res) => {
-  res.sendFile(path.join(__dirname, 'admin.html'));
+  res.sendFile(path.join(__dirname, 'public', 'admin.html'));
 });
 
 ensureDataFile();
@@ -152,4 +169,3 @@ app.listen(PORT, () => {
   console.log(`Server berjalan di http://localhost:${PORT}`);
   console.log(`Dashboard admin: http://localhost:${PORT}/admin (PIN default: ${ADMIN_PIN})`);
 });
-module.exports = app;
