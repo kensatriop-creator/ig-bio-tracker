@@ -3,103 +3,186 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin - Bio Link Tracker</title>
+  <title>Admin — Bio Link Tracker</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0f172a;
+      background: #070b14;
       color: #f8fafc;
       min-height: 100vh;
-      padding: 24px 16px;
+      padding: 32px 16px;
+      position: relative;
+      overflow-x: hidden;
     }
+
+    /* Subtle ambient background */
+    .bg-glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.35;
+      z-index: 0;
+      pointer-events: none;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+    .glow-1 { width: 420px; height: 420px; background: #4338ca; top: -120px; left: -100px; }
+    .glow-2 { width: 360px; height: 360px; background: #6d28d9; bottom: -100px; right: -80px; animation-delay: -6s; }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -25px) scale(1.06); }
+    }
+
     .wrap {
-      max-width: 960px;
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
       margin: 0 auto;
     }
+
     .header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 24px;
     }
-    h1 { font-size: 1.4rem; }
-    .controls { display: flex; gap: 8px; }
+    .title-group h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .title-group p {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    .controls { display: flex; gap: 10px; }
     button {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
       font-weight: 600;
       cursor: pointer;
       font-size: 0.85rem;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
     }
-    .btn-primary { background: #6366f1; color: #fff; }
-    .btn-danger { background: #ef4444; color: #fff; }
+    button:hover { transform: translateY(-1px); }
+    button:active { transform: scale(0.98); }
+    .btn-primary {
+      background: rgba(99, 102, 241, 0.9);
+      color: #fff;
+      border-color: rgba(129, 140, 248, 0.4);
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.25); }
+
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
       margin-bottom: 24px;
     }
     .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 16px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 18px 20px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .card-label { font-size: 0.8rem; color: #94a3b8; margin-bottom: 4px; }
-    .card-value { font-size: 1.5rem; font-weight: 700; }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .card-label { font-size: 0.8rem; color: #94a3b8; margin-bottom: 6px; }
+    .card-value { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; }
+
     .login-box {
-      max-width: 340px;
-      margin: 80px auto;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 24px;
+      position: relative;
+      z-index: 1;
+      max-width: 360px;
+      margin: 90px auto;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 28px 24px;
       text-align: center;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
     }
     .login-box input {
       width: 100%;
-      padding: 10px 12px;
-      margin: 14px 0;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #0f172a;
+      padding: 11px 14px;
+      margin: 16px 0;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(7, 11, 20, 0.7);
       color: #fff;
       font-size: 1rem;
       text-align: center;
+      outline: none;
+    }
+    .login-box input:focus { border-color: #6366f1; }
+
+    .table-wrap {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      overflow-x: auto;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      background: #1e293b;
-      border-radius: 12px;
-      overflow: hidden;
+      min-width: 640px;
     }
     th, td {
-      padding: 12px 14px;
+      padding: 14px 16px;
       text-align: left;
-      border-bottom: 1px solid #334155;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       font-size: 0.85rem;
     }
-    th { background: #0f172a; color: #94a3b8; font-weight: 600; }
+    th {
+      background: rgba(7, 11, 20, 0.55);
+      color: #94a3b8;
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tbody tr { transition: background 0.15s ease; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+    tbody tr:last-child td { border-bottom: none; }
+
     .badge {
       display: inline-block;
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 600;
     }
-    .badge-ig { background: #be185d; color: #fff; }
-    .badge-view { background: #1d4ed8; color: #fff; }
-    .badge-click { background: #047857; color: #fff; }
-    .error { color: #f87171; font-size: 0.85rem; margin-top: 8px; }
+    .badge-ig { background: rgba(219, 39, 119, 0.2); color: #f472b6; border: 1px solid rgba(219, 39, 119, 0.35); }
+    .badge-view { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
+    .badge-click { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+
+    .error { color: #f87171; font-size: 0.85rem; margin-top: 10px; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
   <div id="loginView" class="login-box">
     <h2>Dashboard Admin</h2>
     <p style="color:#94a3b8;font-size:0.85rem;margin-top:6px;">Masukkan PIN untuk melihat log pengunjung</p>
@@ -110,7 +193,10 @@
 
   <div id="dashboardView" class="wrap hidden">
     <div class="header">
-      <h1>Log Pengunjung Bio IG</h1>
+      <div class="title-group">
+        <h1>Log Pengunjung Bio IG</h1>
+        <p>Pantau aktivitas pengunjung link bio secara real-time</p>
+      </div>
       <div class="controls">
         <button class="btn-primary" onclick="loadLogs()">Refresh</button>
         <button class="btn-danger" onclick="clearLogs()">Hapus Semua Log</button>
@@ -132,18 +218,20 @@
       </div>
     </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Waktu</th>
-          <th>Aktivitas</th>
-          <th>Sumber</th>
-          <th>Perangkat & OS</th>
-          <th>IP</th>
-        </tr>
-      </thead>
-      <tbody id="logsBody"></tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Waktu</th>
+            <th>Aktivitas</th>
+            <th>Sumber</th>
+            <th>Perangkat & OS</th>
+            <th>IP</th>
+          </tr>
+        </thead>
+        <tbody id="logsBody"></tbody>
+      </table>
+    </div>
   </div>
 
   <script>
@@ -189,7 +277,7 @@
 
       const tbody = document.getElementById('logsBody');
       if (logs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#94a3b8;">Belum ada pengunjung.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#94a3b8;padding:28px;">Belum ada pengunjung.</td></tr>';
         return;
       }
 
