@@ -4,40 +4,68 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KenGanteng — Bio Links</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #07080a;
+      --surface: #0f1115;
+      --surface-hover: #161920;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.2);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #10b981;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #090d16;
-      color: #f8fafc;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 40px 16px;
+      padding: 36px 16px;
       overflow-x: hidden;
       position: relative;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .bg-orb {
+    /* Subtle architectural grid background */
+    .bg-grid {
       position: fixed;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.45;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 38px 38px;
+      mask-image: radial-gradient(circle at 50% 45%, black 25%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 25%, transparent 80%);
       z-index: 0;
       pointer-events: none;
-      animation: floatOrb 14s ease-in-out infinite alternate;
-    }
-    .orb-1 { width: 360px; height: 360px; background: #4f46e5; top: -80px; left: -80px; }
-    .orb-2 { width: 320px; height: 320px; background: #7c3aed; bottom: -60px; right: -60px; animation-delay: -5s; animation-duration: 18s; }
-    .orb-3 { width: 240px; height: 240px; background: #0ea5e9; top: 45%; left: 55%; opacity: 0.25; animation-delay: -9s; animation-duration: 16s; }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(30px, -25px) scale(1.08); }
-      100% { transform: translate(-20px, 20px) scale(0.95); }
     }
 
+    /* Ambient cursor-following glow */
+    .cursor-glow {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.09) 0%, rgba(56, 189, 248, 0.04) 35%, transparent 70%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.4s ease;
+      opacity: 0;
+    }
+    body:hover .cursor-glow { opacity: 1; }
+
+    /* Main Card */
     .container {
       position: relative;
       z-index: 1;
@@ -46,122 +74,359 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 36px 24px;
+      padding: 36px 24px 28px;
       border-radius: 24px;
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 17, 21, 0.82);
+      border: 1px solid var(--border);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      animation: cardIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      animation: cardEnter 0.8s var(--spring) forwards;
     }
 
-    @keyframes cardIn {
-      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(24px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .avatar-wrap { position: relative; width: 96px; height: 96px; margin-bottom: 16px; }
+    /* Status Pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      color: #6ee7b7;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.6s var(--spring) 0.1s forwards;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    /* Avatar */
+    .avatar-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp 0.6s var(--spring) 0.16s forwards;
+    }
     .avatar-ring {
       position: absolute;
-      inset: 0;
+      inset: -3px;
       border-radius: 50%;
-      background: conic-gradient(from 0deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888, #f09433);
-      padding: 3px;
-      animation: spinSlow 8s linear infinite;
+      background: conic-gradient(from 0deg, #10b981, #38bdf8, #818cf8, #10b981);
+      padding: 2.5px;
+      animation: spinSlow 7s linear infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
     }
     @keyframes spinSlow { to { transform: rotate(360deg); } }
+
     .avatar-inner {
-      position: relative;
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: #0f172a;
+      background: linear-gradient(145deg, #181b22, #0c0e12);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.75rem;
       font-weight: 700;
       letter-spacing: 1px;
       color: #fff;
-      border: 3px solid #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.05);
+      transition: transform 0.35s var(--spring);
+    }
+    .avatar-wrap:hover .avatar-inner {
+      transform: scale(0.95);
     }
 
-    h1 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 6px; }
-    .bio { font-size: 0.88rem; color: #94a3b8; text-align: center; margin-bottom: 26px; line-height: 1.5; }
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      opacity: 0;
+      animation: fadeUp 0.6s var(--spring) 0.22s forwards;
+    }
 
-    .links { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+    .bio {
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 26px;
+      line-height: 1.55;
+      max-width: 300px;
+      opacity: 0;
+      animation: fadeUp 0.6s var(--spring) 0.28s forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Links */
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
     .link-btn {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 15px 18px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      color: #f8fafc;
+      color: var(--text);
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
       overflow: hidden;
       opacity: 0;
-      transform: translateY(12px);
-      animation: itemIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      transform: translateY(14px);
+      animation: fadeUp 0.55s var(--spring) forwards;
+      transition:
+        transform 0.28s var(--spring),
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
     }
-    .link-btn:nth-child(1) { animation-delay: 0.12s; }
-    .link-btn:nth-child(2) { animation-delay: 0.20s; }
-    .link-btn:nth-child(3) { animation-delay: 0.28s; }
-    .link-btn:nth-child(4) { animation-delay: 0.36s; }
+    .link-btn:nth-child(1) { animation-delay: 0.34s; }
+    .link-btn:nth-child(2) { animation-delay: 0.41s; }
+    .link-btn:nth-child(3) { animation-delay: 0.48s; }
+    .link-btn:nth-child(4) { animation-delay: 0.55s; }
 
-    @keyframes itemIn { to { opacity: 1; transform: translateY(0); } }
-
-    .link-btn::before {
+    .link-btn::after {
       content: "";
       position: absolute;
-      top: 0;
-      left: -100%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-      transition: left 0.45s ease;
+      inset: 0;
+      background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.07), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
     }
-    .link-btn:hover::before { left: 130%; }
-    .link-btn:hover { background: rgba(255, 255, 255, 0.11); border-color: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
-    .link-btn:active { transform: scale(0.98); }
-    .arrow { font-size: 0.9rem; color: #64748b; transition: transform 0.2s ease, color 0.2s ease; }
-    .link-btn:hover .arrow { transform: translateX(3px); color: #e2e8f0; }
+    .link-btn:hover::after { opacity: 1; }
 
-    .footer { margin-top: 28px; font-size: 0.72rem; color: #64748b; letter-spacing: 0.04em; }
+    .link-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+    }
+    .link-btn:active { transform: scale(0.98); }
+
+    .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: transform 0.3s var(--spring), color 0.25s ease, background 0.25s ease;
+    }
+    .link-btn:hover .btn-icon {
+      transform: scale(1.08) rotate(-4deg);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .link-btn.highlight .btn-icon {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+
+    .arrow {
+      font-size: 0.95rem;
+      color: #52525b;
+      transition: transform 0.3s var(--spring), color 0.25s ease;
+    }
+    .link-btn:hover .arrow {
+      transform: translateX(4px);
+      color: var(--text);
+    }
+
+    .footer {
+      margin-top: 26px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      color: #52525b;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 0.6s var(--spring) 0.62s forwards;
+    }
+
+    /* Modal Backdrop & Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(4, 5, 7, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 84vh;
+      overflow-y: auto;
+      background: #0d0f13;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+      transform: translateY(18px) scale(0.96);
+      transition: transform 0.38s var(--spring);
+    }
+    .modal-backdrop.open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Custom Sleek Scrollbar */
+    .modal-box::-webkit-scrollbar { width: 6px; }
+    .modal-box::-webkit-scrollbar-track { background: transparent; }
+    .modal-box::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+    }
+    .modal-box::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 8px;
+    }
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .modal-btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      border-radius: 9px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .modal-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    .back-btn {
+      display: none;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
 
     .cat-card {
       width: 100%;
       text-align: left;
-      padding: 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #f8fafc;
+      padding: 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      color: var(--text);
       cursor: pointer;
       font-family: inherit;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.25s var(--spring);
     }
     .cat-card:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.08);
       border-color: rgba(255, 255, 255, 0.2);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
+
     .proj-item {
       padding: 16px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUp 0.4s var(--spring) forwards;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .proj-item:hover {
+      background: rgba(255, 255, 255, 0.055);
+      border-color: rgba(255, 255, 255, 0.16);
     }
     .proj-meta {
       display: flex;
@@ -172,104 +437,133 @@
       flex-wrap: wrap;
     }
     .proj-price {
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
       color: #34d399;
     }
     .wa-order-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 12px;
-      border-radius: 8px;
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 7px 13px;
+      border-radius: 9px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
       color: #6ee7b7;
       text-decoration: none;
       font-size: 0.78rem;
       font-weight: 600;
-      transition: background 0.15s ease, transform 0.15s ease;
+      transition: background 0.2s ease, transform 0.2s var(--spring), border-color 0.2s ease;
     }
     .wa-order-btn:hover {
-      background: rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.26);
+      border-color: rgba(16, 185, 129, 0.6);
       transform: translateY(-1px);
     }
   </style>
 </head>
 <body>
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
-  <div class="bg-orb orb-3"></div>
+  <div class="bg-grid"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
 
   <div class="container">
-    <div class="avatar-wrap">
-      <div class="avatar-ring">
-        <div class="avatar-inner">IG</div>
-      </div>
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      <span>Open for Projects</span>
     </div>
+
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <div class="avatar-inner">IG</div>
+    </div>
+
     <h1>KenGanteng</h1>
     <p class="bio">IT & Digital Solutions — Web Development, UI/UX & Design.</p>
 
     <div class="links">
       <a class="link-btn" href="https://tiktok.com" target="_blank" rel="noopener" data-label="TikTok">
-        <span>TikTok</span>
+        <span class="btn-left">
+          <span class="btn-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+          </span>
+          <span>TikTok</span>
+        </span>
         <span class="arrow">→</span>
       </a>
+
       <a class="link-btn" href="https://youtube.com" target="_blank" rel="noopener" data-label="YouTube">
-        <span>YouTube</span>
+        <span class="btn-left">
+          <span class="btn-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+          </span>
+          <span>YouTube</span>
+        </span>
         <span class="arrow">→</span>
       </a>
+
       <a class="link-btn" href="https://wa.me/6282395573224" target="_blank" rel="noopener" data-label="WhatsApp">
-        <span>Chat WhatsApp</span>
+        <span class="btn-left">
+          <span class="btn-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </span>
+          <span>Chat WhatsApp</span>
+        </span>
         <span class="arrow">→</span>
       </a>
-      <button type="button" class="link-btn" id="projectTiBtn" data-label="Project TI" style="cursor:pointer;font-family:inherit;">
-        <span>Project TI</span>
+
+      <button type="button" class="link-btn highlight" id="projectTiBtn" data-label="Project TI">
+        <span class="btn-left">
+          <span class="btn-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </span>
+          <span>Project TI</span>
+        </span>
         <span class="arrow">→</span>
       </button>
     </div>
 
-    <div class="footer">Link Bio</div>
+    <div class="footer">KenGanteng • Studio</div>
   </div>
 
   <!-- Modal Project TI -->
-  <div id="projectModal" style="display:none;position:fixed;inset:0;z-index:50;background:rgba(5,8,15,0.75);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:16px;">
-    <div style="width:100%;max-width:440px;max-height:85vh;overflow-y:auto;background:rgba(15,23,42,0.94);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.6);">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px;">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button type="button" id="backModalBtn" style="display:none;background:rgba(255,255,255,0.08);border:none;color:#cbd5e1;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:0.82rem;font-weight:600;">← Kembali</button>
-          <h2 id="modalTitle" style="font-size:1.15rem;font-weight:700;">Project TI</h2>
+  <div id="projectModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <button type="button" id="backModalBtn" class="modal-btn-ghost back-btn">← Kembali</button>
+          <h2 id="modalTitle" class="modal-title">Project TI</h2>
         </div>
-        <button type="button" id="closeModalBtn" style="background:rgba(255,255,255,0.08);border:none;color:#cbd5e1;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:1rem;">✕</button>
+        <button type="button" id="closeModalBtn" class="modal-btn-ghost close-btn" aria-label="Tutup">✕</button>
       </div>
 
       <!-- Level 1: Kategori -->
-      <div id="categoryList" style="display:flex;flex-direction:column;gap:12px;">
+      <div id="categoryList" style="display:flex;flex-direction:column;gap:11px;">
         <button type="button" class="cat-card" onclick="openCategory('web')">
           <div>
             <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">Web Development</div>
-            <div style="font-size:0.82rem;color:#94a3b8;line-height:1.45;">Katalog website toko online, company profile, dan landing page.</div>
+            <div style="font-size:0.82rem;color:#a1a1aa;line-height:1.45;">Katalog website toko online, company profile, dan landing page.</div>
           </div>
-          <span style="color:#64748b;">→</span>
+          <span style="color:#71717a;">→</span>
         </button>
         <button type="button" class="cat-card" onclick="openCategory('design')">
           <div>
             <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">UI/UX & Graphic Design</div>
-            <div style="font-size:0.82rem;color:#94a3b8;line-height:1.45;">Desain tampilan aplikasi, poster, feed IG, dan branding digital.</div>
+            <div style="font-size:0.82rem;color:#a1a1aa;line-height:1.45;">Desain tampilan aplikasi, poster, feed IG, dan branding digital.</div>
           </div>
-          <span style="color:#64748b;">→</span>
+          <span style="color:#71717a;">→</span>
         </button>
         <button type="button" class="cat-card" onclick="openCategory('sistem')">
           <div>
             <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">Joki Coding & Sistem Informasi</div>
-            <div style="font-size:0.82rem;color:#94a3b8;line-height:1.45;">Aplikasi kasir, tugas kuliah TI, database, dan sistem custom.</div>
+            <div style="font-size:0.82rem;color:#a1a1aa;line-height:1.45;">Aplikasi kasir, tugas kuliah TI, database, dan sistem custom.</div>
           </div>
-          <span style="color:#64748b;">→</span>
+          <span style="color:#71717a;">→</span>
         </button>
       </div>
 
       <!-- Level 2: Katalog Karya -->
-      <div id="projectList" style="display:none;flex-direction:column;gap:12px;"></div>
+      <div id="projectList" style="display:none;flex-direction:column;gap:11px;"></div>
     </div>
   </div>
 
@@ -304,6 +598,24 @@
       }
     };
 
+    // Cursor ambient glow & button spotlight
+    const cursorGlow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', (e) => {
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+    });
+
+    document.querySelectorAll('.link-btn').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        btn.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        btn.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+      btn.addEventListener('click', () => {
+        trackClick(btn.getAttribute('data-label') || 'Link');
+      });
+    });
+
     function trackClick(label) {
       navigator.sendBeacon(
         '/api/click',
@@ -316,12 +628,6 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ referrer: document.referrer || 'Direct' })
     }).catch(() => {});
-
-    document.querySelectorAll('.link-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        trackClick(btn.getAttribute('data-label') || 'Link');
-      });
-    });
 
     const projectModal = document.getElementById('projectModal');
     const categoryList = document.getElementById('categoryList');
@@ -336,6 +642,11 @@
       categoryList.style.display = 'flex';
     }
 
+    function closeModal() {
+      projectModal.classList.remove('open');
+      projectModal.setAttribute('aria-hidden', 'true');
+    }
+
     window.openCategory = function(key) {
       const cat = PROJECTS[key];
       if (!cat) return;
@@ -344,13 +655,13 @@
       backModalBtn.style.display = 'inline-block';
       categoryList.style.display = 'none';
       projectList.style.display = 'flex';
-      projectList.innerHTML = cat.items.map(item => {
+      projectList.innerHTML = cat.items.map((item, idx) => {
         const waText = encodeURIComponent(`Halo, saya tertarik dengan karya/jasa "${item.name}". Boleh info detailnya?`);
         const waUrl = `https://wa.me/${WA_NUMBER}?text=${waText}`;
         return `
-          <div class="proj-item">
+          <div class="proj-item" style="animation-delay: ${idx * 0.06}s">
             <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">${item.name}</div>
-            <div style="font-size:0.82rem;color:#94a3b8;line-height:1.45;">${item.desc}</div>
+            <div style="font-size:0.82rem;color:#a1a1aa;line-height:1.45;">${item.desc}</div>
             <div class="proj-meta">
               <span class="proj-price">${item.price}</span>
               <a class="wa-order-btn" href="${waUrl}" target="_blank" rel="noopener" onclick="trackClick('Order WA: ${item.name}')">
@@ -364,14 +675,16 @@
 
     document.getElementById('projectTiBtn').addEventListener('click', () => {
       showCategories();
-      projectModal.style.display = 'flex';
+      projectModal.classList.add('open');
+      projectModal.setAttribute('aria-hidden', 'false');
     });
     backModalBtn.addEventListener('click', showCategories);
-    document.getElementById('closeModalBtn').addEventListener('click', () => {
-      projectModal.style.display = 'none';
-    });
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
     projectModal.addEventListener('click', (e) => {
-      if (e.target === projectModal) projectModal.style.display = 'none';
+      if (e.target === projectModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && projectModal.classList.contains('open')) closeModal();
     });
   </script>
 </body>
