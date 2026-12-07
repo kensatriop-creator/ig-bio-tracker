@@ -3,110 +3,239 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bio Links</title>
+  <title>KenGanteng — Bio Links</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+      background: #090d16;
       color: #f8fafc;
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 48px 16px;
+      align-items: center;
+      padding: 40px 16px;
+      overflow-x: hidden;
+      position: relative;
     }
+
+    /* Subtle living aurora background */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.45;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 360px;
+      height: 360px;
+      background: #4f46e5;
+      top: -80px;
+      left: -80px;
+    }
+    .orb-2 {
+      width: 320px;
+      height: 320px;
+      background: #7c3aed;
+      bottom: -60px;
+      right: -60px;
+      animation-delay: -5s;
+      animation-duration: 18s;
+    }
+    .orb-3 {
+      width: 240px;
+      height: 240px;
+      background: #0ea5e9;
+      top: 45%;
+      left: 55%;
+      opacity: 0.25;
+      animation-delay: -9s;
+      animation-duration: 16s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -25px) scale(1.08); }
+      100% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
     .container {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 420px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      padding: 36px 24px;
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      animation: cardIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .avatar {
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .avatar-wrap {
+      position: relative;
       width: 96px;
       height: 96px;
-      border-radius: 50%;
-      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-      padding: 3px;
       margin-bottom: 16px;
     }
+    .avatar-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888, #f09433);
+      padding: 3px;
+      animation: spinSlow 8s linear infinite;
+    }
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
     .avatar-inner {
+      position: relative;
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: #1e293b;
+      background: #0f172a;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 36px;
+      font-size: 32px;
       font-weight: 700;
+      letter-spacing: 1px;
       color: #fff;
+      border: 3px solid #090d16;
     }
+
     h1 {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 700;
+      letter-spacing: -0.01em;
       margin-bottom: 6px;
     }
     .bio {
-      font-size: 0.9rem;
-      color: #cbd5e1;
+      font-size: 0.88rem;
+      color: #94a3b8;
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
       line-height: 1.5;
     }
+
     .links {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .link-btn {
+      position: relative;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       width: 100%;
-      padding: 16px 20px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 15px 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 14px;
       color: #f8fafc;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
-      backdrop-filter: blur(10px);
-      transition: transform 0.15s ease, background 0.15s ease;
+      font-size: 0.94rem;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: itemIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .link-btn:nth-child(1) { animation-delay: 0.12s; }
+    .link-btn:nth-child(2) { animation-delay: 0.20s; }
+    .link-btn:nth-child(3) { animation-delay: 0.28s; }
+    .link-btn:nth-child(4) { animation-delay: 0.36s; }
+
+    @keyframes itemIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .link-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      transition: left 0.45s ease;
+    }
+    .link-btn:hover::before {
+      left: 130%;
     }
     .link-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.22);
       transform: translateY(-2px);
     }
+    .link-btn:active {
+      transform: scale(0.98);
+    }
+    .arrow {
+      font-size: 0.9rem;
+      color: #64748b;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .link-btn:hover .arrow {
+      transform: translateX(3px);
+      color: #e2e8f0;
+    }
+
     .footer {
-      margin-top: 40px;
-      font-size: 0.75rem;
-      color: #94a3b8;
+      margin-top: 28px;
+      font-size: 0.72rem;
+      color: #64748b;
+      letter-spacing: 0.04em;
     }
   </style>
 </head>
 <body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
   <div class="container">
-    <div class="avatar">
-      <div class="avatar-inner">IG</div>
+    <div class="avatar-wrap">
+      <div class="avatar-ring">
+        <div class="avatar-inner">IG</div>
+      </div>
     </div>
     <h1>KenGanteng</h1>
     <p class="bio">Selamat datang! Cek beberapa link pentingku di bawah ini.</p>
 
     <div class="links">
       <a class="link-btn" href="https://tiktok.com" target="_blank" rel="noopener" data-label="TikTok">
-        TikTok
+        <span>TikTok</span>
+        <span class="arrow">→</span>
       </a>
       <a class="link-btn" href="https://youtube.com" target="_blank" rel="noopener" data-label="YouTube">
-        YouTube
+        <span>YouTube</span>
+        <span class="arrow">→</span>
       </a>
       <a class="link-btn" href="https://wa.me/6281234567890" target="_blank" rel="noopener" data-label="WhatsApp">
-        Chat WhatsApp
+        <span>Chat WhatsApp</span>
+        <span class="arrow">→</span>
       </a>
       <a class="link-btn" href="https://open.spotify.com" target="_blank" rel="noopener" data-label="Spotify Playlist">
-        Playlist Spotify
+        <span>Playlist Spotify</span>
+        <span class="arrow">→</span>
       </a>
     </div>
 
@@ -114,14 +243,12 @@
   </div>
 
   <script>
-    // Record page visit automatically
     fetch('/api/visit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ referrer: document.referrer || 'Direct' })
     }).catch(() => {});
 
-    // Record link clicks
     document.querySelectorAll('.link-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const label = btn.getAttribute('data-label') || 'Link';
