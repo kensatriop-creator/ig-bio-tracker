@@ -3,230 +3,261 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin - Bio Link Tracker</title>
+  <title>KenGanteng — Bio Links</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0f172a;
+      background: #090d16;
       color: #f8fafc;
       min-height: 100vh;
-      padding: 24px 16px;
-    }
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    .header {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
+      padding: 40px 16px;
+      overflow-x: hidden;
+      position: relative;
     }
-    h1 { font-size: 1.4rem; }
-    .controls { display: flex; gap: 8px; }
-    button {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: none;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.85rem;
+
+    /* Subtle living aurora background */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.45;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatOrb 14s ease-in-out infinite alternate;
     }
-    .btn-primary { background: #6366f1; color: #fff; }
-    .btn-danger { background: #ef4444; color: #fff; }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 24px;
+    .orb-1 {
+      width: 360px;
+      height: 360px;
+      background: #4f46e5;
+      top: -80px;
+      left: -80px;
     }
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 16px;
+    .orb-2 {
+      width: 320px;
+      height: 320px;
+      background: #7c3aed;
+      bottom: -60px;
+      right: -60px;
+      animation-delay: -5s;
+      animation-duration: 18s;
     }
-    .card-label { font-size: 0.8rem; color: #94a3b8; margin-bottom: 4px; }
-    .card-value { font-size: 1.5rem; font-weight: 700; }
-    .login-box {
-      max-width: 340px;
-      margin: 80px auto;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 24px;
-      text-align: center;
+    .orb-3 {
+      width: 240px;
+      height: 240px;
+      background: #0ea5e9;
+      top: 45%;
+      left: 55%;
+      opacity: 0.25;
+      animation-delay: -9s;
+      animation-duration: 16s;
     }
-    .login-box input {
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -25px) scale(1.08); }
+      100% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      padding: 10px 12px;
-      margin: 14px 0;
-      border-radius: 8px;
-      border: 1px solid #475569;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 24px;
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      animation: cardIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin-bottom: 16px;
+    }
+    .avatar-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888, #f09433);
+      padding: 3px;
+      animation: spinSlow 8s linear infinite;
+    }
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+    .avatar-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
       background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 1px;
       color: #fff;
-      font-size: 1rem;
+      border: 3px solid #090d16;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+    .bio {
+      font-size: 0.88rem;
+      color: #94a3b8;
       text-align: center;
+      margin-bottom: 26px;
+      line-height: 1.5;
     }
-    table {
+
+    .links {
       width: 100%;
-      border-collapse: collapse;
-      background: #1e293b;
-      border-radius: 12px;
-      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    th, td {
-      padding: 12px 14px;
-      text-align: left;
-      border-bottom: 1px solid #334155;
-      font-size: 0.85rem;
-    }
-    th { background: #0f172a; color: #94a3b8; font-weight: 600; }
-    .badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.75rem;
+    .link-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 15px 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      color: #f8fafc;
+      text-decoration: none;
       font-weight: 600;
+      font-size: 0.94rem;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: itemIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .badge-ig { background: #be185d; color: #fff; }
-    .badge-view { background: #1d4ed8; color: #fff; }
-    .badge-click { background: #047857; color: #fff; }
-    .error { color: #f87171; font-size: 0.85rem; margin-top: 8px; }
-    .hidden { display: none; }
+    .link-btn:nth-child(1) { animation-delay: 0.12s; }
+    .link-btn:nth-child(2) { animation-delay: 0.20s; }
+    .link-btn:nth-child(3) { animation-delay: 0.28s; }
+    .link-btn:nth-child(4) { animation-delay: 0.36s; }
+
+    @keyframes itemIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .link-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      transition: left 0.45s ease;
+    }
+    .link-btn:hover::before {
+      left: 130%;
+    }
+    .link-btn:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+    .link-btn:active {
+      transform: scale(0.98);
+    }
+    .arrow {
+      font-size: 0.9rem;
+      color: #64748b;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .link-btn:hover .arrow {
+      transform: translateX(3px);
+      color: #e2e8f0;
+    }
+
+    .footer {
+      margin-top: 28px;
+      font-size: 0.72rem;
+      color: #64748b;
+      letter-spacing: 0.04em;
+    }
   </style>
 </head>
 <body>
-  <div id="loginView" class="login-box">
-    <h2>Dashboard Admin</h2>
-    <p style="color:#94a3b8;font-size:0.85rem;margin-top:6px;">Masukkan PIN untuk melihat log pengunjung</p>
-    <input type="password" id="pinInput" placeholder="Masukkan PIN (default: 1234)" />
-    <button class="btn-primary" style="width:100%;" onclick="login()">Masuk</button>
-    <div id="loginError" class="error"></div>
-  </div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
 
-  <div id="dashboardView" class="wrap hidden">
-    <div class="header">
-      <h1>Log Pengunjung Bio IG</h1>
-      <div class="controls">
-        <button class="btn-primary" onclick="loadLogs()">Refresh</button>
-        <button class="btn-danger" onclick="clearLogs()">Hapus Semua Log</button>
+  <div class="container">
+    <div class="avatar-wrap">
+      <div class="avatar-ring">
+        <div class="avatar-inner">IG</div>
       </div>
     </div>
+    <h1>KenGanteng</h1>
+    <p class="bio">Selamat datang! Cek beberapa link pentingku di bawah ini.</p>
 
-    <div class="stats">
-      <div class="card">
-        <div class="card-label">Total Buka Link</div>
-        <div class="card-value" id="totalViews">0</div>
-      </div>
-      <div class="card">
-        <div class="card-label">Total Klik Tombol</div>
-        <div class="card-value" id="totalClicks">0</div>
-      </div>
-      <div class="card">
-        <div class="card-label">Dari Aplikasi IG</div>
-        <div class="card-value" id="totalIg">0</div>
-      </div>
+    <div class="links">
+      <a class="link-btn" href="https://tiktok.com" target="_blank" rel="noopener" data-label="TikTok">
+        <span>TikTok</span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-btn" href="https://youtube.com" target="_blank" rel="noopener" data-label="YouTube">
+        <span>YouTube</span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-btn" href="https://wa.me/6281234567890" target="_blank" rel="noopener" data-label="WhatsApp">
+        <span>Chat WhatsApp</span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-btn" href="https://open.spotify.com" target="_blank" rel="noopener" data-label="Spotify Playlist">
+        <span>Playlist Spotify</span>
+        <span class="arrow">→</span>
+      </a>
     </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Waktu</th>
-          <th>Aktivitas</th>
-          <th>Sumber</th>
-          <th>Perangkat & OS</th>
-          <th>IP</th>
-        </tr>
-      </thead>
-      <tbody id="logsBody"></tbody>
-    </table>
+    <div class="footer">Link Bio</div>
   </div>
 
   <script>
-    let currentPin = sessionStorage.getItem('adminPin') || '';
-    if (currentPin) {
-      loadLogs();
-    }
+    fetch('/api/visit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ referrer: document.referrer || 'Direct' })
+    }).catch(() => {});
 
-    async function login() {
-      currentPin = document.getElementById('pinInput').value.trim();
-      const ok = await loadLogs();
-      if (ok) {
-        sessionStorage.setItem('adminPin', currentPin);
-      } else {
-        document.getElementById('loginError').textContent = 'PIN salah!';
-      }
-    }
-
-    async function loadLogs() {
-      try {
-        const res = await fetch('/api/logs', {
-          headers: { 'x-admin-pin': currentPin }
-        });
-        if (!res.ok) return false;
-        const data = await res.json();
-        document.getElementById('loginView').classList.add('hidden');
-        document.getElementById('dashboardView').classList.remove('hidden');
-        renderLogs(data.logs || []);
-        return true;
-      } catch {
-        return false;
-      }
-    }
-
-    function renderLogs(logs) {
-      const views = logs.filter(l => l.type === 'page_view').length;
-      const clicks = logs.filter(l => l.type === 'link_click').length;
-      const fromIg = logs.filter(l => l.isInstagram).length;
-
-      document.getElementById('totalViews').textContent = views;
-      document.getElementById('totalClicks').textContent = clicks;
-      document.getElementById('totalIg').textContent = fromIg;
-
-      const tbody = document.getElementById('logsBody');
-      if (logs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#94a3b8;">Belum ada pengunjung.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = logs.map(l => {
-        const time = new Date(l.timestamp).toLocaleString('id-ID');
-        const typeBadge = l.type === 'page_view'
-          ? '<span class="badge badge-view">Buka Bio</span>'
-          : `<span class="badge badge-click">Klik: ${escapeHtml(l.label)}</span>`;
-        const igBadge = l.isInstagram
-          ? '<span class="badge badge-ig">IG App</span>'
-          : escapeHtml(l.browser);
-        return `
-          <tr>
-            <td>${time}</td>
-            <td>${typeBadge}</td>
-            <td>${igBadge}</td>
-            <td>${escapeHtml(l.deviceType)} • ${escapeHtml(l.os)}</td>
-            <td>${escapeHtml(l.ip)}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    async function clearLogs() {
-      if (!confirm('Yakin ingin menghapus semua log?')) return;
-      await fetch('/api/logs', {
-        method: 'DELETE',
-        headers: { 'x-admin-pin': currentPin }
+    document.querySelectorAll('.link-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const label = btn.getAttribute('data-label') || 'Link';
+        navigator.sendBeacon(
+          '/api/click',
+          new Blob([JSON.stringify({ label })], { type: 'application/json' })
+        );
       });
-      loadLogs();
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[s]));
-    }
+    });
   </script>
 </body>
 </html>
