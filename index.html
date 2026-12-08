@@ -181,6 +181,7 @@
     .link-btn:nth-child(2) { animation-delay: 0.41s; }
     .link-btn:nth-child(3) { animation-delay: 0.48s; }
     .link-btn:nth-child(4) { animation-delay: 0.55s; }
+    .link-btn:nth-child(5) { animation-delay: 0.62s; }
 
     .link-btn::after {
       content: ""; position: absolute; inset: 0;
@@ -233,7 +234,7 @@
       font-family: "JetBrains Mono", monospace; font-size: 0.68rem;
       color: #52525b; letter-spacing: 0.08em; text-transform: uppercase;
       opacity: 0;
-      animation: fadeUp 0.6s var(--spring) 0.62s forwards;
+      animation: fadeUp 0.6s var(--spring) 0.72s forwards;
     }
 
     /* Modal */
@@ -332,6 +333,74 @@
       transition: background 0.2s ease, transform 0.2s var(--spring), border-color 0.2s ease;
     }
     .wa-order-btn:hover { background: rgba(16, 185, 129, 0.26); border-color: rgba(16, 185, 129, 0.6); transform: translateY(-1px); }
+
+    /* ===== Karya Anak TI (Portfolio) ===== */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .stat {
+      padding: 11px 8px; text-align: center; border-radius: 13px;
+      background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.16);
+    }
+    .stat b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1.15rem; color: #6ee7b7; }
+    .stat span { font-size: 0.68rem; color: var(--muted); }
+
+    .chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+    .chip {
+      padding: 6px 13px; border-radius: 999px; cursor: pointer; font-family: inherit;
+      font-size: 0.76rem; font-weight: 600; color: var(--muted);
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+    .chip:hover { color: #fff; border-color: var(--border-hover); }
+    .chip.active { color: #6ee7b7; background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.4); }
+
+    .karya-card {
+      border-radius: 16px; overflow: hidden;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+      opacity: 0; transform: translateY(10px);
+      animation: fadeUp 0.4s var(--spring) forwards;
+      transition: border-color 0.2s ease, transform 0.25s var(--spring);
+    }
+    .karya-card:hover { border-color: rgba(255, 255, 255, 0.18); transform: translateY(-2px); }
+    .t-web { --c: 16, 185, 129; } .t-app { --c: 56, 189, 248; } .t-desain { --c: 167, 139, 250; }
+    .karya-thumb {
+      position: relative; height: 138px; overflow: hidden;
+      background: linear-gradient(135deg, rgba(var(--c), 0.24), rgba(var(--c), 0.04));
+      border-bottom: 1px solid var(--border);
+    }
+    .karya-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .mock { position: absolute; inset: 18px 22px 0; border-radius: 10px 10px 0 0; background: rgba(8, 10, 14, 0.82); border: 1px solid rgba(var(--c), 0.35); border-bottom: 0; padding: 9px 11px; }
+    .mock i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); margin-right: 4px; }
+    .mock u { display: block; height: 7px; border-radius: 4px; background: rgba(var(--c), 0.35); margin-top: 9px; text-decoration: none; }
+    .mock u:nth-of-type(1) { width: 62%; } .mock u:nth-of-type(2) { width: 85%; background: rgba(255, 255, 255, 0.1); }
+    .mock u:nth-of-type(3) { width: 48%; background: rgba(255, 255, 255, 0.1); }
+    .type-pill {
+      position: absolute; top: 9px; right: 9px; padding: 3px 9px; border-radius: 999px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.62rem;
+      background: rgba(5, 6, 8, 0.75); color: rgb(var(--c)); border: 1px solid rgba(var(--c), 0.4);
+    }
+    .sample-pill {
+      position: absolute; top: 9px; left: 9px; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.62rem; background: rgba(5, 6, 8, 0.75); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    .karya-body { padding: 14px 15px 15px; }
+    .karya-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .tag {
+      font-family: "JetBrains Mono", monospace; font-size: 0.62rem; padding: 2px 8px; border-radius: 6px;
+      color: var(--muted); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .karya-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .demo-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text); text-decoration: none; font-size: 0.78rem; font-weight: 600;
+      transition: background 0.2s ease, transform 0.2s var(--spring);
+    }
+    .demo-btn:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-1px); }
+    .karya-cta {
+      margin-top: 4px; padding: 16px; border-radius: 16px; text-align: center;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(16, 185, 129, 0.03));
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
   </style>
 </head>
 <body>
@@ -419,6 +488,19 @@
         <span class="arrow">→</span>
       </a>
 
+      <button type="button" class="link-btn highlight" id="karyaBtn" data-label="Karya Anak TI">
+        <span class="btn-left">
+          <span class="btn-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+          </span>
+          <span>Karya Anak TI</span>
+        </span>
+        <span class="btn-right">
+          <span class="btn-badge">Portfolio</span>
+          <span class="arrow">→</span>
+        </span>
+      </button>
+
       <button type="button" class="link-btn highlight" id="projectTiBtn" data-label="Project TI">
         <span class="btn-left">
           <span class="btn-icon">
@@ -503,6 +585,22 @@
 
       <!-- Level 2: Katalog Karya -->
       <div id="projectList" style="display:none;flex-direction:column;gap:11px;"></div>
+    </div>
+  </div>
+
+  <!-- Modal Karya Anak TI -->
+  <div id="karyaModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 class="modal-title">Karya Anak TI</h2>
+          <p class="modal-subtitle">Hasil kerja nyata — klik Demo untuk lihat langsung</p>
+        </div>
+        <button type="button" id="closeKaryaBtn" class="modal-btn-ghost close-btn" aria-label="Tutup">✕</button>
+      </div>
+      <div class="stats" id="karyaStats"></div>
+      <div class="chips" id="karyaChips"></div>
+      <div id="karyaList" style="display:flex;flex-direction:column;gap:12px;"></div>
     </div>
   </div>
 
@@ -629,6 +727,102 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && projectModal.classList.contains('open')) closeModal();
     });
+
+    /* ===== KARYA ANAK TI =====
+       Edit daftar di bawah dengan karya aslimu.
+       - img  : path screenshot (mis. 'img/toko.png'), kosongkan untuk tampilan mockup otomatis
+       - demo : link demo/live, kosongkan jika belum ada
+       - sample: true = tampil badge "Contoh" (hapus baris ini kalau sudah karya asli) */
+    const KARYA = [
+      { name: 'Bio Link + Analytics (website ini)', type: 'web', year: '2026',
+        desc: 'Link-in-bio dengan katalog layanan, order via WhatsApp, dan pelacak klik & pengunjung.',
+        tags: ['HTML', 'CSS', 'JavaScript', 'Vercel', 'API'], img: '', demo: 'https://ig-bio-tracker.vercel.app' },
+      { name: 'Toko Online UMKM', type: 'web', year: '2026', sample: true,
+        desc: 'Katalog produk, keranjang belanja, dan checkout langsung ke WhatsApp penjual.',
+        tags: ['HTML', 'CSS', 'JavaScript', 'WhatsApp'], img: '', demo: '' },
+      { name: 'Company Profile Bisnis', type: 'web', year: '2026', sample: true,
+        desc: 'Website profil usaha yang cepat dan rapi di HP maupun laptop.',
+        tags: ['Responsive', 'SEO', 'Animasi'], img: '', demo: '' },
+      { name: 'Aplikasi Kasir / POS', type: 'app', year: '2026', sample: true,
+        desc: 'Pencatatan transaksi harian, stok barang, dan laporan penjualan sederhana.',
+        tags: ['JavaScript', 'Database', 'Dashboard'], img: '', demo: '' },
+      { name: 'UI Aplikasi Mobile', type: 'desain', year: '2026', sample: true,
+        desc: 'Rancangan antarmuka aplikasi yang bersih, konsisten, dan mudah dipakai.',
+        tags: ['Figma', 'UI/UX', 'Prototype'], img: '', demo: '' },
+      { name: 'Feed Instagram & Branding', type: 'desain', year: '2026', sample: true,
+        desc: 'Paket desain konten sosial media dengan identitas visual yang konsisten.',
+        tags: ['Branding', 'Poster', 'Feed IG'], img: '', demo: '' }
+    ];
+    const TYPE_LABEL = { web: 'Website', app: 'Aplikasi', desain: 'Desain' };
+    const karyaModal = document.getElementById('karyaModal');
+    const karyaList = document.getElementById('karyaList');
+    const karyaChips = document.getElementById('karyaChips');
+
+    function renderKaryaStats() {
+      const tech = new Set(KARYA.flatMap((k) => k.tags)).size;
+      const types = new Set(KARYA.map((k) => k.type)).size;
+      document.getElementById('karyaStats').innerHTML =
+        `<div class="stat"><b>${KARYA.length}</b><span>Karya</span></div>
+         <div class="stat"><b>${types}</b><span>Bidang</span></div>
+         <div class="stat"><b>${tech}</b><span>Teknologi</span></div>`;
+    }
+
+    function renderKaryaChips(active) {
+      const keys = ['all', ...Object.keys(TYPE_LABEL)];
+      karyaChips.innerHTML = keys.map((k) =>
+        `<button type="button" class="chip ${k === active ? 'active' : ''}" onclick="renderKarya('${k}')">${k === 'all' ? 'Semua' : TYPE_LABEL[k]}</button>`
+      ).join('');
+    }
+
+    window.renderKarya = function (filter = 'all') {
+      renderKaryaChips(filter);
+      const items = KARYA.filter((k) => filter === 'all' || k.type === filter);
+      karyaList.innerHTML = items.map((k, idx) => {
+        const thumb = k.img
+          ? `<img src="${k.img}" alt="${k.name}" loading="lazy">`
+          : `<div class="mock"><i></i><i></i><i></i><u></u><u></u><u></u></div>`;
+        const waText = encodeURIComponent(`Halo, saya lihat karya "${k.name}" di Anak TI. Saya mau dibuatkan yang seperti itu, boleh konsultasi?`);
+        return `
+          <div class="karya-card t-${k.type}" style="animation-delay:${idx * 0.06}s">
+            <div class="karya-thumb">
+              ${thumb}
+              <span class="type-pill">${TYPE_LABEL[k.type]}</span>
+              ${k.sample ? '<span class="sample-pill">Contoh</span>' : ''}
+            </div>
+            <div class="karya-body">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
+                <div style="font-weight:600;font-size:0.95rem;">${k.name}</div>
+                <span class="cat-count">${k.year}</span>
+              </div>
+              <div style="font-size:0.81rem;color:#9ca3af;line-height:1.5;margin-top:5px;">${k.desc}</div>
+              <div class="karya-tags">${k.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
+              <div class="karya-actions">
+                ${k.demo ? `<a class="demo-btn" href="${k.demo}" target="_blank" rel="noopener" onclick="trackClick('Demo: ${k.name}')">Lihat Demo ↗</a>` : ''}
+                <a class="wa-order-btn" href="https://wa.me/${WA_NUMBER}?text=${waText}" target="_blank" rel="noopener" onclick="trackClick('Mau seperti: ${k.name}')">Mau yang seperti ini →</a>
+              </div>
+            </div>
+          </div>`;
+      }).join('') + `
+        <div class="karya-cta">
+          <div style="font-weight:600;font-size:0.92rem;margin-bottom:4px;">Punya ide project sendiri?</div>
+          <div style="font-size:0.8rem;color:#9ca3af;margin-bottom:12px;">Ceritakan kebutuhanmu, kita diskusi dulu.</div>
+          <a class="wa-order-btn" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Halo Anak TI, saya punya ide project. Boleh konsultasi?')}" target="_blank" rel="noopener" onclick="trackClick('CTA Karya: Konsultasi')">Chat Konsultasi →</a>
+        </div>`;
+    };
+
+    function closeKarya() {
+      karyaModal.classList.remove('open');
+      karyaModal.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('karyaBtn').addEventListener('click', () => {
+      renderKaryaStats();
+      renderKarya('all');
+      karyaModal.classList.add('open');
+      karyaModal.setAttribute('aria-hidden', 'false');
+    });
+    document.getElementById('closeKaryaBtn').addEventListener('click', closeKarya);
+    karyaModal.addEventListener('click', (e) => { if (e.target === karyaModal) closeKarya(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeKarya(); });
   </script>
 </body>
 </html>
