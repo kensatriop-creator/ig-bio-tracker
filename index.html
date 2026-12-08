@@ -68,9 +68,9 @@
     /* Main Card */
     .container {
       position: relative; z-index: 1;
-      width: 100%; max-width: 420px;
+      width: 100%; max-width: 400px;
       display: flex; flex-direction: column; align-items: center;
-      padding: 32px 24px 26px;
+      padding: 28px 24px 24px;
       border-radius: 26px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -98,7 +98,7 @@
       border: 1px solid rgba(16, 185, 129, 0.22);
       font-family: "JetBrains Mono", monospace;
       font-size: 0.68rem; letter-spacing: 0.02em; color: #6ee7b7;
-      margin-bottom: 10px;
+      margin-bottom: 18px;
       opacity: 0;
       animation: fadeUp 0.6s var(--spring) 0.1s forwards;
     }
@@ -115,7 +115,7 @@
     /* ===== LOGO BARU: Anak TI ===== */
     .logo-wrap {
       display: flex; justify-content: center; align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .ti-logo { overflow: visible; filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.6)); animation: tiFloat 5s ease-in-out 2.4s infinite; }
     @keyframes tiFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
@@ -152,19 +152,11 @@
     }
     /* ===== AKHIR LOGO ===== */
 
-    h1 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.55rem; font-weight: 700; letter-spacing: -0.025em;
-      margin-bottom: 6px;
-      background: linear-gradient(180deg, #ffffff 0%, #d4d4d8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      opacity: 0;
-      animation: fadeUp 0.6s var(--spring) 0.22s forwards;
-    }
     .bio {
-      font-size: 0.865rem; color: var(--muted); text-align: center;
-      margin-bottom: 24px; line-height: 1.55; max-width: 300px;
+      font-size: 0.85rem; color: var(--muted); text-align: center;
+      margin-bottom: 26px; padding-bottom: 22px; line-height: 1.6; max-width: 290px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      width: 100%; max-width: 100%;
       opacity: 0;
       animation: fadeUp 0.6s var(--spring) 0.28s forwards;
     }
@@ -237,7 +229,7 @@
     .link-btn:hover .arrow { transform: translateX(4px); color: var(--text); }
 
     .footer {
-      margin-top: 26px;
+      margin-top: 22px;
       font-family: "JetBrains Mono", monospace; font-size: 0.68rem;
       color: #52525b; letter-spacing: 0.08em; text-transform: uppercase;
       opacity: 0;
@@ -394,7 +386,6 @@
       </svg>
     </div>
 
-    <h1>Anak TI</h1>
     <p class="bio">IT & Digital Solutions — Web Development, UI/UX & Design.</p>
 
     <div class="links">
