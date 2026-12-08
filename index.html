@@ -9,14 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #07080a;
-      --surface: #0f1115;
-      --surface-hover: #161920;
+      --bg: #050608;
+      --surface: rgba(14, 17, 22, 0.78);
+      --surface-hover: rgba(255, 255, 255, 0.065);
       --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(255, 255, 255, 0.2);
+      --border-hover: rgba(255, 255, 255, 0.18);
       --text: #f4f4f5;
-      --muted: #a1a1aa;
+      --muted: #9ca3af;
       --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.12);
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -36,17 +37,39 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Ambient Aurora */
+    .bg-aurora {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(600px circle at 50% 18%, rgba(16, 185, 129, 0.11), transparent 65%),
+        radial-gradient(500px circle at 20% 80%, rgba(56, 189, 248, 0.05), transparent 60%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle Grid */
     .bg-grid {
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 38px 38px;
-      mask-image: radial-gradient(circle at 50% 45%, black 25%, transparent 80%);
-      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 25%, transparent 80%);
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(circle at 50% 45%, black 20%, transparent 78%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 20%, transparent 78%);
       z-index: 0;
       pointer-events: none;
+    }
+
+    /* Micro Noise Overlay */
+    .bg-noise {
+      position: fixed;
+      inset: 0;
+      opacity: 0.035;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     .cursor-glow {
@@ -54,7 +77,7 @@
       width: 520px;
       height: 520px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.09) 0%, rgba(56, 189, 248, 0.04) 35%, transparent 70%);
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(56, 189, 248, 0.03) 35%, transparent 70%);
       transform: translate(-50%, -50%);
       pointer-events: none;
       z-index: 0;
@@ -63,6 +86,7 @@
     }
     body:hover .cursor-glow { opacity: 1; }
 
+    /* Main Card */
     .container {
       position: relative;
       z-index: 1;
@@ -71,15 +95,16 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 32px 24px 28px;
-      border-radius: 24px;
-      background: rgba(15, 17, 21, 0.82);
+      padding: 32px 24px 26px;
+      border-radius: 26px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       box-shadow:
-        0 25px 60px -15px rgba(0, 0, 0, 0.75),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        0 30px 70px -15px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
       animation: cardEnter 0.8s var(--spring) forwards;
     }
 
@@ -97,7 +122,8 @@
       background: rgba(16, 185, 129, 0.08);
       border: 1px solid rgba(16, 185, 129, 0.22);
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.02em;
       color: #6ee7b7;
       margin-bottom: 14px;
       opacity: 0;
@@ -108,7 +134,7 @@
       height: 7px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
+      box-shadow: 0 0 10px var(--accent);
       animation: pulseDot 2s ease-in-out infinite;
     }
     @keyframes pulseDot {
@@ -127,7 +153,7 @@
     }
     .dragon-logo {
       overflow: visible;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.6));
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.65));
       animation: logoFloat 4.5s ease-in-out infinite;
     }
     @keyframes logoFloat {
@@ -142,9 +168,7 @@
       0%, 100% { transform: scale(1); opacity: 0.2; }
       50% { transform: scale(1.08); opacity: 0.36; }
     }
-    .dragon-eye {
-      animation: eyeGlow 2.4s ease-in-out infinite;
-    }
+    .dragon-eye { animation: eyeGlow 2.4s ease-in-out infinite; }
     @keyframes eyeGlow {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.6; }
@@ -165,9 +189,7 @@
       0%, 100% { transform: rotate(0deg); }
       50% { transform: rotate(6deg); }
     }
-    .cloud-float {
-      animation: cloudDrift 4s ease-in-out infinite alternate;
-    }
+    .cloud-float { animation: cloudDrift 4s ease-in-out infinite alternate; }
     @keyframes cloudDrift {
       from { transform: translateX(-3px); }
       to { transform: translateX(4px); }
@@ -175,16 +197,19 @@
 
     h1 {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       margin-bottom: 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #d4d4d8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       opacity: 0;
       animation: fadeUp 0.6s var(--spring) 0.22s forwards;
     }
 
     .bio {
-      font-size: 0.875rem;
+      font-size: 0.865rem;
       color: var(--muted);
       text-align: center;
       margin-bottom: 24px;
@@ -203,7 +228,7 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .link-btn {
@@ -212,10 +237,10 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 14px 16px;
-      background: rgba(255, 255, 255, 0.035);
+      padding: 13px 16px;
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 15px;
       color: var(--text);
       text-decoration: none;
       font-weight: 600;
@@ -241,7 +266,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.07), transparent 60%);
+      background: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.08), transparent 60%);
       opacity: 0;
       transition: opacity 0.25s ease;
       pointer-events: none;
@@ -252,9 +277,20 @@
       background: var(--surface-hover);
       border-color: var(--border-hover);
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.7);
     }
-    .link-btn:active { transform: scale(0.98); }
+    .link-btn:active { transform: scale(0.985); }
+
+    /* Highlighted CTA (Project TI) */
+    .link-btn.highlight {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0.03) 100%);
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+    .link-btn.highlight:hover {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(16, 185, 129, 0.06) 100%);
+      border-color: rgba(16, 185, 129, 0.5);
+      box-shadow: 0 12px 28px -12px rgba(16, 185, 129, 0.25);
+    }
 
     .btn-left {
       display: flex;
@@ -262,11 +298,11 @@
       gap: 12px;
     }
     .btn-icon {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -274,16 +310,30 @@
       transition: transform 0.3s var(--spring), color 0.25s ease, background 0.25s ease;
     }
     .link-btn:hover .btn-icon {
-      transform: scale(1.08) rotate(-4deg);
+      transform: scale(1.06) rotate(-3deg);
       color: #fff;
       background: rgba(255, 255, 255, 0.1);
     }
     .link-btn.highlight .btn-icon {
       color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(16, 185, 129, 0.25);
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.3);
     }
 
+    .btn-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.65rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
     .arrow {
       font-size: 0.95rem;
       color: #52525b;
@@ -297,21 +347,22 @@
     .footer {
       margin-top: 26px;
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: #52525b;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       opacity: 0;
       animation: fadeUp 0.6s var(--spring) 0.62s forwards;
     }
 
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(4, 5, 7, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(3, 4, 6, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -329,14 +380,16 @@
 
     .modal-box {
       width: 100%;
-      max-width: 440px;
-      max-height: 84vh;
+      max-width: 450px;
+      max-height: 85vh;
       overflow-y: auto;
-      background: #0d0f13;
+      background: linear-gradient(180deg, #11141a 0%, #0b0d11 100%);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 22px;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+      box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transform: translateY(18px) scale(0.96);
       transition: transform 0.38s var(--spring);
     }
@@ -344,24 +397,28 @@
       transform: translateY(0) scale(1);
     }
 
-    .modal-box::-webkit-scrollbar { width: 6px; }
+    .modal-box::-webkit-scrollbar { width: 5px; }
     .modal-box::-webkit-scrollbar-track { background: transparent; }
     .modal-box::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.14);
       border-radius: 999px;
-    }
-    .modal-box::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.28);
     }
 
     .modal-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       margin-bottom: 18px;
-      gap: 8px;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
     .modal-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .modal-title-row {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -370,41 +427,48 @@
       font-family: "Space Grotesk", sans-serif;
       font-size: 1.15rem;
       font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .modal-subtitle {
+      font-size: 0.78rem;
+      color: var(--muted);
     }
     .modal-btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.08);
       color: var(--muted);
-      border-radius: 9px;
+      border-radius: 10px;
       cursor: pointer;
       font-family: inherit;
       transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
     .modal-btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.11);
       color: #fff;
     }
     .back-btn {
       display: none;
-      padding: 6px 11px;
-      font-size: 0.8rem;
+      padding: 5px 10px;
+      font-size: 0.78rem;
       font-weight: 600;
     }
     .close-btn {
       width: 32px;
       height: 32px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
 
+    /* Category Cards */
     .cat-card {
       width: 100%;
       text-align: left;
       padding: 15px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.035);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       color: var(--text);
       cursor: pointer;
@@ -412,19 +476,53 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.25s var(--spring);
+      gap: 14px;
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.25s var(--spring);
     }
     .cat-card:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.065);
+      border-color: rgba(16, 185, 129, 0.35);
       transform: translateY(-2px);
     }
+    .cat-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+    .cat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .cat-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .cat-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
 
+    /* Project Items */
     .proj-item {
       padding: 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.035);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       opacity: 0;
       transform: translateY(10px);
@@ -432,14 +530,16 @@
       transition: border-color 0.2s ease, background 0.2s ease;
     }
     .proj-item:hover {
-      background: rgba(255, 255, 255, 0.055);
+      background: rgba(255, 255, 255, 0.05);
       border-color: rgba(255, 255, 255, 0.16);
     }
     .proj-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
       gap: 8px;
       flex-wrap: wrap;
     }
@@ -454,7 +554,7 @@
       align-items: center;
       gap: 6px;
       padding: 7px 13px;
-      border-radius: 9px;
+      border-radius: 10px;
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: #6ee7b7;
@@ -471,7 +571,9 @@
   </style>
 </head>
 <body>
+  <div class="bg-aurora"></div>
   <div class="bg-grid"></div>
+  <div class="bg-noise"></div>
   <div class="cursor-glow" id="cursorGlow"></div>
 
   <div class="container">
@@ -607,7 +709,10 @@
           </span>
           <span>Project TI</span>
         </span>
-        <span class="arrow">→</span>
+        <span class="btn-right">
+          <span class="btn-badge">Katalog</span>
+          <span class="arrow">→</span>
+        </span>
       </button>
     </div>
 
@@ -619,8 +724,11 @@
     <div class="modal-box">
       <div class="modal-header">
         <div class="modal-title-wrap">
-          <button type="button" id="backModalBtn" class="modal-btn-ghost back-btn">← Kembali</button>
-          <h2 id="modalTitle" class="modal-title">Project TI</h2>
+          <div class="modal-title-row">
+            <button type="button" id="backModalBtn" class="modal-btn-ghost back-btn">← Kembali</button>
+            <h2 id="modalTitle" class="modal-title">Project TI</h2>
+          </div>
+          <p id="modalSubtitle" class="modal-subtitle">Pilih kategori layanan untuk melihat estimasi paket</p>
         </div>
         <button type="button" id="closeModalBtn" class="modal-btn-ghost close-btn" aria-label="Tutup">✕</button>
       </div>
@@ -628,23 +736,49 @@
       <!-- Level 1: Kategori -->
       <div id="categoryList" style="display:flex;flex-direction:column;gap:11px;">
         <button type="button" class="cat-card" onclick="openCategory('web')">
-          <div>
-            <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">Web Development</div>
-            <div style="font-size:0.82rem;color:#a1a1aa;line-height:1.45;">Katalog website toko online, company profile, dan landing page.</div>
+          <div class="cat-left">
+            <div class="cat-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </div>
+            <div>
+              <div class="cat-title-row">
+                <span style="font-weight:600;font-size:0.95rem;">Web Development</span>
+                <span class="cat-count">4 paket</span>
+              </div>
+              <div style="font-size:0.81rem;color:#9ca3af;line-height:1.45;">Katalog website toko online, company profile, dan landing page.</div>
+            </div>
           </div>
           <span style="color:#71717a;">→</span>
         </button>
+
         <button type="button" class="cat-card" onclick="openCategory('design')">
-          <div>
-            <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">UI/UX & Graphic Design</div>
-            <div style="font-size:0.82rem;color:#a1a1aa;line-height:1.45;">Desain tampilan aplikasi, poster, feed IG, dan branding digital.</div>
+          <div class="cat-left">
+            <div class="cat-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+            </div>
+            <div>
+              <div class="cat-title-row">
+                <span style="font-weight:600;font-size:0.95rem;">UI/UX & Graphic Design</span>
+                <span class="cat-count">3 paket</span>
+              </div>
+              <div style="font-size:0.81rem;color:#9ca3af;line-height:1.45;">Desain tampilan aplikasi, poster, feed IG, dan branding digital.</div>
+            </div>
           </div>
           <span style="color:#71717a;">→</span>
         </button>
+
         <button type="button" class="cat-card" onclick="openCategory('sistem')">
-          <div>
-            <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">Joki Coding & Sistem Informasi</div>
-            <div style="font-size:0.82rem;color:#a1a1aa;line-height:1.45;">Aplikasi kasir, tugas kuliah TI, database, dan sistem custom.</div>
+          <div class="cat-left">
+            <div class="cat-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m10 8 4 4-4 4"/></svg>
+            </div>
+            <div>
+              <div class="cat-title-row">
+                <span style="font-weight:600;font-size:0.95rem;">Joki Coding & Sistem Informasi</span>
+                <span class="cat-count">3 paket</span>
+              </div>
+              <div style="font-size:0.81rem;color:#9ca3af;line-height:1.45;">Aplikasi kasir, tugas kuliah TI, database, dan sistem custom.</div>
+            </div>
           </div>
           <span style="color:#71717a;">→</span>
         </button>
@@ -721,9 +855,11 @@
     const projectList = document.getElementById('projectList');
     const backModalBtn = document.getElementById('backModalBtn');
     const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
 
     function showCategories() {
       modalTitle.textContent = 'Project TI';
+      modalSubtitle.textContent = 'Pilih kategori layanan untuk melihat estimasi paket';
       backModalBtn.style.display = 'none';
       projectList.style.display = 'none';
       categoryList.style.display = 'flex';
@@ -739,6 +875,7 @@
       if (!cat) return;
       trackClick('Project TI: ' + cat.title);
       modalTitle.textContent = cat.title;
+      modalSubtitle.textContent = `${cat.items.length} layanan tersedia — klik Pesan untuk konsultasi`;
       backModalBtn.style.display = 'inline-block';
       categoryList.style.display = 'none';
       projectList.style.display = 'flex';
@@ -747,8 +884,8 @@
         const waUrl = `https://wa.me/${WA_NUMBER}?text=${waText}`;
         return `
           <div class="proj-item" style="animation-delay: ${idx * 0.06}s">
-            <div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">${item.name}</div>
-            <div style="font-size:0.82rem;color:#a1a1aa;line-height:1.45;">${item.desc}</div>
+            <div style="font-weight:600;font-size:0.95rem;margin-bottom:5px;">${item.name}</div>
+            <div style="font-size:0.81rem;color:#9ca3af;line-height:1.5;">${item.desc}</div>
             <div class="proj-meta">
               <span class="proj-price">${item.price}</span>
               <a class="wa-order-btn" href="${waUrl}" target="_blank" rel="noopener" onclick="trackClick('Order WA: ${item.name}')">
